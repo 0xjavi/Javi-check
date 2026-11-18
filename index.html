@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="0xJavi Check">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href='data:application/manifest+json;utf-8,{"name":"0xJavi Check","short_name":"0xJavi","display":"standalone","background_color":"#121212","theme_color":"#000000"}'>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
@@ -133,7 +135,7 @@
 
 <script>
   const WORKER_URL = "https://javicheck.javiersuarezvillasmil.workers.dev";
-  const GOOGLE_CLIENT_ID = "TU_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+  const GOOGLE_CLIENT_ID = "796596938001-u9kj135q3cu8u5mu0f3hmhggesg1t2i4.apps.googleusercontent.com";
 
   let googleToken = localStorage.getItem("0xjavi_gtoken") || "";
   let googleEmail = localStorage.getItem("0xjavi_gemail") || "";
