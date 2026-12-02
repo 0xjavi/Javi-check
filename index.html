@@ -20,23 +20,20 @@
     --surface-2: #18181c;
     --surface-3: #222228;
     --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.15);
+    --border-strong: rgba(255, 255, 255, 0.14);
     --text: #fafafa;
     --text-muted: #a1a1aa;
     --text-dim: #71717a;
     --green: #10b981;
     --green-soft: rgba(16, 185, 129, 0.14);
-    --blue: #3b82f6;
-    --blue-soft: rgba(59, 130, 246, 0.15);
-    --orange: #f97316;
-    --orange-soft: rgba(249, 115, 22, 0.15);
+    --cyan: #06b6d4;
+    --cyan-bright: #22d3ee;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
     --amber: #f59e0b;
     --amber-soft: rgba(245, 158, 11, 0.16);
-    --cyan: #06b6d4;
-    --cyan-soft: rgba(6, 182, 212, 0.15);
     --red: #ef4444;
     --red-soft: rgba(239, 68, 68, 0.15);
-    --radius: 16px;
+    --radius: 14px;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -49,7 +46,7 @@
     margin: 0;
     padding: 0;
     background-color: var(--bg);
-    background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.12), transparent 50%);
+    background-image: radial-gradient(circle at 50% -12%, rgba(6, 182, 212, 0.11), transparent 48%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
@@ -59,41 +56,43 @@
   .app-shell {
     max-width: 480px;
     margin: 0 auto;
-    padding: 16px 14px 40px 14px;
+    padding: 16px 18px 40px 18px;
   }
 
-  /* ================= HEADER ================= */
+  /* ================= HEADER Y MENÚ DE USUARIO ================= */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 2px 18px 2px;
+    padding: 4px 0 18px 0;
+    gap: 10px;
   }
 
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
 
   .brand-logo {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
     color: #022c22;
     font-family: var(--mono);
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    flex-shrink: 0;
   }
 
   .brand-text h1 {
     margin: 0;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 700;
     letter-spacing: -0.3px;
     line-height: 1.1;
@@ -104,7 +103,7 @@
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--text-dim);
     margin-top: 2px;
   }
 
@@ -113,59 +112,218 @@
     height: 6px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 8px var(--green);
+    box-shadow: 0 0 6px var(--green);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .btn-wa-top {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 12px;
+    height: 36px;
+    padding: 0 12px;
     border-radius: 999px;
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
-    color: var(--text);
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 600;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
   }
-  .btn-wa-top:active { background: var(--surface-3); }
+  .btn-wa-top:active {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .user-menu-wrap {
+    position: relative;
+  }
+
+  .avatar-trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .avatar-trigger:active {
+    background: var(--surface-2);
+  }
+  .avatar-trigger.is-logged {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
+  }
+
+  .auth-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .auth-avatar-initial {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.22));
+    color: var(--cyan-bright);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guest-icon {
+    width: 17px;
+    height: 17px;
+    opacity: 0.78;
+  }
+
+  .user-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 236px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    z-index: 600;
+    animation: popDown 0.15s ease-out;
+  }
+  .user-popover.open {
+    display: block;
+  }
+
+  @keyframes popDown {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .auth-bar {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .auth-meta {
+    min-width: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .auth-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .auth-email {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-logout-chip {
+    width: 100%;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: #fca5a5;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn-logout-chip:active {
+    background: rgba(239, 68, 68, 0.18);
+  }
+
+  .auth-guest {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .auth-guest-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .auth-guest-sub {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.35;
+  }
+  .btn-login-pop {
+    width: 100%;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    color: var(--cyan-bright);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 2px;
+  }
 
   /* ================= NAVEGACIÓN PRINCIPAL ================= */
   .main-nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    gap: 4px;
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 5px;
-    border-radius: 14px;
-    margin-bottom: 18px;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 22px;
   }
 
   .nav-pill {
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    padding: 10px 6px;
-    border-radius: 10px;
+    padding: 9px 6px;
+    border-radius: 9px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
   }
 
   .nav-pill.active {
     background: var(--surface-3);
     color: var(--text);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
-  .view-section { display: none; animation: fadeSlide 0.2s ease; }
+  .view-section { display: none; animation: fadeSlide 0.18s ease; }
   .view-section.active { display: block; }
 
   @keyframes fadeSlide {
@@ -173,21 +331,17 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ================= TARJETA PRINCIPAL DE CHEQUEO ================= */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  /* ================= FLUJO DE CHEQUEOS (SIN CAJA EXTERIOR) ================= */
+  .check-section {
+    padding: 0;
+    margin-bottom: 22px;
   }
 
   .section-label {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.9px;
     color: var(--text-dim);
     margin: 0 0 10px 2px;
   }
@@ -195,146 +349,104 @@
   .service-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 22px;
   }
 
   .service-option {
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 11px;
+    border-radius: 13px;
+    padding: 13px 12px;
     text-align: left;
     cursor: pointer;
-    transition: all 0.18s;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     position: relative;
   }
 
-  .service-option .srv-title {
-    display: block;
-    color: var(--text);
+  .service-option .srv-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding-right: 34px;
+  }
+
+  .service-option .srv-ico {
     font-size: 13px;
+    line-height: 1;
+    opacity: 0.72;
+    flex-shrink: 0;
+    transition: opacity 0.18s;
+  }
+
+  .service-option .srv-title {
+    color: var(--text);
+    font-size: 13.5px;
     font-weight: 700;
-    margin-bottom: 3px;
-    padding-right: 36px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .service-option .srv-sub {
     display: block;
     color: var(--text-dim);
-    font-size: 11px;
+    font-size: 11.5px;
+    line-height: 1.25;
   }
 
+  /* Badge PRO uniforme y discreto */
   .service-option .srv-tag {
     position: absolute;
-    top: 9px;
-    right: 9px;
-    font-size: 9.5px;
+    top: 11px;
+    right: 10px;
+    font-size: 9px;
     font-weight: 700;
+    letter-spacing: 0.4px;
     padding: 2px 6px;
-    border-radius: 6px;
+    border-radius: 5px;
+    background: rgba(6, 182, 212, 0.12);
+    color: #67e8f9;
+    border: 1px solid rgba(6, 182, 212, 0.22);
   }
 
-  .tag-free { background: var(--green-soft); color: var(--green); }
-  .tag-pro { background: var(--blue-soft); color: #60a5fa; }
-  .tag-xiaomi { background: var(--orange-soft); color: #fb923c; }
-  .tag-cl { background: var(--cyan-soft); color: #22d3ee; }
-
-  .service-option.selected-demo {
-    border-color: var(--green);
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--surface-2) 100%);
-  }
-
-  .service-option.selected-pro {
-    border-color: var(--blue);
-    background: linear-gradient(180deg, rgba(59, 130, 246, 0.13) 0%, var(--surface-2) 100%);
-  }
-
-  .service-option.selected-xiaomi {
-    border-color: var(--orange);
-    background: linear-gradient(180deg, rgba(249, 115, 22, 0.13) 0%, var(--surface-2) 100%);
-  }
-
+  /* Estado activo unificado en cian limpio */
+  .service-option.selected-demo,
+  .service-option.selected-pro,
+  .service-option.selected-xiaomi,
   .service-option.selected-chile {
-    border-color: var(--cyan);
-    background: linear-gradient(180deg, rgba(6, 182, 212, 0.13) 0%, var(--surface-2) 100%);
+    border-color: rgba(34, 211, 238, 0.72);
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.13) 0%, rgba(18, 18, 21, 0.96) 100%);
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.18), 0 8px 20px -12px rgba(6, 182, 212, 0.45);
   }
 
-  /* Barra de Sesión Google */
-  .auth-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 9px 12px;
-    margin-bottom: 16px;
-    gap: 10px;
+  .service-option.selected-demo .srv-ico,
+  .service-option.selected-pro .srv-ico,
+  .service-option.selected-xiaomi .srv-ico,
+  .service-option.selected-chile .srv-ico {
+    opacity: 1;
   }
 
-  .auth-user-info {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
+  .service-option.selected-demo .srv-sub,
+  .service-option.selected-pro .srv-sub,
+  .service-option.selected-xiaomi .srv-sub,
+  .service-option.selected-chile .srv-sub {
+    color: var(--text-muted);
   }
 
-  .auth-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--blue-soft);
-    color: #60a5fa;
-    font-size: 12px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .auth-meta { min-width: 0; }
-  .auth-name {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .auth-email {
-    font-size: 11px;
-    color: var(--text-dim);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .btn-logout-chip {
-    background: transparent;
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    color: #f87171;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
+  /* Gate de Google (solo para PRO sin sesión) */
   .pro-gate {
     display: none;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: rgba(59, 130, 246, 0.06);
-    border: 1px dashed rgba(59, 130, 246, 0.35);
-    border-radius: 12px;
-    padding: 20px 14px;
+    background: rgba(6, 182, 212, 0.05);
+    border: 1px dashed rgba(6, 182, 212, 0.32);
+    border-radius: 13px;
+    padding: 22px 16px;
     margin-bottom: 6px;
-    gap: 12px;
+    gap: 14px;
   }
   .pro-gate p {
     margin: 0;
@@ -343,50 +455,42 @@
     line-height: 1.45;
   }
 
-  /* Input Inteligente */
+  /* ================= INPUT DE IMEI ================= */
   .input-box {
     position: relative;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .input-field {
     width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px 96px 15px 14px;
+    padding: 15px 88px 15px 14px;
     color: var(--text);
     font-family: var(--mono);
     font-size: 15px;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.18s, box-shadow 0.18s;
   }
 
   .input-field::placeholder {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    letter-spacing: 0;
+    font-family: var(--mono);
+    letter-spacing: 0.4px;
     text-transform: none;
     color: var(--text-dim);
-    font-size: 14px;
+    opacity: 0.7;
+    font-size: 13.5px;
   }
 
-  .input-field:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
-  }
-  .input-field.mode-pro:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-  }
-  .input-field.mode-xiaomi:focus {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
-  }
+  .input-field:focus,
+  .input-field.mode-pro:focus,
+  .input-field.mode-xiaomi:focus,
   .input-field.mode-chile:focus {
-    border-color: var(--cyan);
-    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
   }
 
   .input-actions {
@@ -404,124 +508,141 @@
     background: var(--surface-2);
     color: var(--text-muted);
     border-radius: 8px;
-    padding: 6px 9px;
+    padding: 6px 10px;
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
   }
-  .mini-action:active { background: var(--surface-3); color: var(--text); }
-
-  .input-helper {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 22px;
-    margin-bottom: 14px;
-    padding: 0 2px;
-    font-size: 12px;
-    gap: 8px;
+  .mini-action:active {
+    background: var(--surface-3);
+    color: var(--text);
   }
 
-  .val-status { color: var(--text-dim); }
-  .val-status.ok { color: var(--green); font-weight: 600; }
-  .val-status.err { color: #f87171; font-weight: 600; }
+  /* Error de validación (oculto por defecto) */
+  .val-status {
+    display: none;
+    font-size: 12px;
+    color: #f87171;
+    font-weight: 500;
+    margin: -2px 0 10px 2px;
+  }
+  .val-status.err {
+    display: block;
+  }
+
+  /* Fila limpia para último IMEI */
+  .recent-row {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px 2px;
+  }
+
+  .recent-label {
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
 
   .last-chip {
-    display: none;
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text-muted);
     font-family: var(--mono);
-    font-size: 11px;
-    padding: 3px 8px;
+    font-size: 11.5px;
+    padding: 4px 10px;
     border-radius: 999px;
     cursor: pointer;
-    flex-shrink: 0;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .last-chip:active {
+    border-color: rgba(34, 211, 238, 0.5);
+    color: var(--text);
   }
 
-  /* Botón principal */
+  /* Botón principal con protagonismo */
   .btn-primary {
     width: 100%;
     border: none;
     border-radius: 12px;
-    padding: 15px;
+    padding: 15px 18px;
     font-size: 15px;
     font-weight: 700;
+    letter-spacing: -0.1px;
     cursor: pointer;
-    transition: transform 0.12s, opacity 0.2s, background 0.2s;
+    transition: transform 0.12s, opacity 0.2s, filter 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    margin-top: 4px;
   }
 
   .btn-primary:active { transform: scale(0.985); }
   .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-primary.demo-theme { background: var(--green); color: #022c22; }
-  .btn-primary.pro-theme { background: var(--blue); color: #ffffff; }
-  .btn-primary.xiaomi-theme { background: var(--orange); color: #ffffff; }
-  .btn-primary.chile-theme { background: var(--cyan); color: #042f2e; }
+  .btn-primary.demo-theme {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #022c22;
+    box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.6);
+  }
+  .btn-primary.pro-theme,
+  .btn-primary.xiaomi-theme,
+  .btn-primary.chile-theme {
+    background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+    color: #042f2e;
+    box-shadow: 0 10px 24px -10px rgba(6, 182, 212, 0.6);
+  }
 
   .chile-note {
     display: none;
-    margin-top: 10px;
-    font-size: 11.5px;
-    color: var(--text-muted);
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--text-dim);
+    opacity: 0.72;
     text-align: center;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
-  /* ================= BANNER ACCESO PRO ================= */
-  .pro-promo-card {
-    background: linear-gradient(135deg, var(--surface) 0%, #101624 100%);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-radius: var(--radius);
-    padding: 16px;
+  /* ================= FRANJA COMPACTA PRO ================= */
+  .pro-strip {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .promo-top {
-    display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
   }
 
-  .promo-top h3 { margin: 0 0 4px 0; font-size: 15px; font-weight: 700; }
-  .promo-top p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+  .pro-strip-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
 
-  .pro-pill {
-    font-size: 10px;
+  .pro-star {
+    color: var(--cyan-bright);
+    margin-right: 3px;
+  }
+
+  .pro-strip-link {
+    font-size: 12px;
     font-weight: 700;
-    color: #60a5fa;
-    background: var(--blue-soft);
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    padding: 3px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .btn-outline-pro {
-    display: block;
-    text-align: center;
+    color: #67e8f9;
     text-decoration: none;
-    padding: 11px;
-    border-radius: 10px;
-    background: rgba(59, 130, 246, 0.14);
-    border: 1px solid rgba(59, 130, 246, 0.4);
-    color: #93c5fd;
-    font-size: 13.5px;
-    font-weight: 700;
+    white-space: nowrap;
+    margin-left: auto;
   }
-  .btn-outline-pro:active { background: rgba(59, 130, 246, 0.25); }
+  .pro-strip-link:active {
+    opacity: 0.75;
+  }
 
   /* ================= VISTA 2: PANEL FRP ================= */
   .frp-banner {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 13px;
     padding: 13px 14px;
     margin-bottom: 14px;
     display: flex;
@@ -560,7 +681,7 @@
     align-items: center;
     gap: 10px;
   }
-  .frp-btn:active { background: var(--surface-3); border-color: var(--green); }
+  .frp-btn:active { background: var(--surface-3); border-color: var(--cyan); }
 
   .frp-ico {
     width: 34px;
@@ -571,7 +692,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    font-size: 16px;
     flex-shrink: 0;
   }
 
@@ -613,7 +734,7 @@
   .app-item {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 13px;
     padding: 14px;
     display: flex;
     align-items: center;
@@ -624,21 +745,21 @@
   .app-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
   .app-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 19px;
     flex-shrink: 0;
   }
 
   .app-info { min-width: 0; }
   .app-name {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
     white-space: nowrap;
@@ -648,7 +769,7 @@
   .app-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
   .btn-download {
-    background: var(--surface-3);
+    background: var(--surface-2);
     border: 1px solid var(--border-strong);
     color: var(--text);
     text-decoration: none;
@@ -739,7 +860,7 @@
     width: 36px;
     height: 36px;
     border: 3px solid var(--surface-3);
-    border-top-color: var(--green);
+    border-top-color: var(--cyan);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
     margin: 0 auto 14px auto;
@@ -894,7 +1015,7 @@
 
 <div class="app-shell">
 
-  <!-- BARRA SUPERIOR -->
+  <!-- BARRA SUPERIOR CON SOPORTE + AVATAR DE CUENTA -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">0x</div>
@@ -903,72 +1024,106 @@
         <div class="brand-status"><span class="status-dot"></span> Servicio activo</div>
       </div>
     </div>
-    <a href="https://wa.me/56920262611" target="_blank" rel="noopener" class="btn-wa-top">
-      💬 Soporte
-    </a>
+
+    <div class="header-actions">
+      <a href="https://wa.me/56920262611" target="_blank" rel="noopener" class="btn-wa-top">
+        Soporte
+      </a>
+
+      <div class="user-menu-wrap" id="userMenuWrap">
+        <button
+          type="button"
+          id="userMenuBtn"
+          class="avatar-trigger"
+          onclick="toggleUserMenu(event)"
+          aria-label="Cuenta de usuario"
+          aria-expanded="false"
+        >
+          <img id="authAvatarImg" class="auth-avatar-img" style="display:none;" alt="">
+          <span id="authAvatarFallback" class="auth-avatar-initial" style="display:none;">U</span>
+          <svg id="guestAvatarIcon" class="guest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <div id="userPopover" class="user-popover">
+          <div id="authBar" class="auth-bar">
+            <div class="auth-meta">
+              <div id="authName" class="auth-name">Usuario</div>
+              <div id="authEmail" class="auth-email">correo@gmail.com</div>
+            </div>
+            <button type="button" class="btn-logout-chip" onclick="cerrarSesion()">Salir</button>
+          </div>
+
+          <div id="authGuest" class="auth-guest">
+            <div class="auth-guest-title">Cuenta Google</div>
+            <div class="auth-guest-sub">Inicia sesión para habilitar consultas PRO.</div>
+            <button type="button" class="btn-login-pop" onclick="irALoginPro()">Iniciar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- NAVEGACIÓN PRINCIPAL -->
   <nav class="main-nav">
-    <button id="navCheck" class="nav-pill active" onclick="cambiarVista('check')">⚡ Chequeos</button>
-    <button id="navFrp" class="nav-pill" onclick="cambiarVista('frp')">🔓 FRP</button>
-    <button id="navApps" class="nav-pill" onclick="cambiarVista('apps')">📦 Apps</button>
+    <button id="navCheck" class="nav-pill active" onclick="cambiarVista('check')">Chequeos</button>
+    <button id="navFrp" class="nav-pill" onclick="cambiarVista('frp')">FRP</button>
+    <button id="navApps" class="nav-pill" onclick="cambiarVista('apps')">Apps</button>
   </nav>
 
   <!-- ================= VISTA 1: CHEQUEOS ================= -->
   <main id="view-check" class="view-section active">
 
-    <section class="card">
-      <p class="section-label">1. Selecciona el tipo de consulta</p>
+    <section class="check-section">
+      <p class="section-label">Tipo de consulta</p>
 
       <div class="service-grid">
         <button id="optDemo" class="service-option selected-demo" onclick="seleccionarServicio('demo')">
-          <span class="srv-tag tag-free">GRATIS</span>
-          <span class="srv-title">📱 Modelo</span>
-          <span class="srv-sub">Marca y equipo</span>
+          <span class="srv-head">
+            <span class="srv-ico">📱</span>
+            <span class="srv-title">Modelo</span>
+          </span>
+          <span class="srv-sub">Gratis • Marca y equipo</span>
         </button>
 
         <button id="optPro" class="service-option" onclick="seleccionarServicio('icloud')">
-          <span class="srv-tag tag-pro">PRO</span>
-          <span class="srv-title">🔒 iCloud / FMI</span>
-          <span class="srv-sub">Apple en vivo</span>
+          <span class="srv-tag">PRO</span>
+          <span class="srv-head">
+            <span class="srv-ico">🔒</span>
+            <span class="srv-title">Apple FMI</span>
+          </span>
+          <span class="srv-sub">iCloud en vivo</span>
         </button>
 
         <button id="optXiaomi" class="service-option" onclick="seleccionarServicio('xiaomi')">
-          <span class="srv-tag tag-xiaomi">PRO</span>
-          <span class="srv-title">🟠 Xiaomi Mi</span>
+          <span class="srv-tag">PRO</span>
+          <span class="srv-head">
+            <span class="srv-ico">🛡️</span>
+            <span class="srv-title">Xiaomi Mi</span>
+          </span>
           <span class="srv-sub">Find Device ON/OFF</span>
         </button>
 
         <button id="optChile" class="service-option" onclick="seleccionarServicio('chile')">
-          <span class="srv-tag tag-cl">CL $0</span>
-          <span class="srv-title">🇨🇱 Chile IMEI</span>
-          <span class="srv-sub">Homolog. y robo</span>
+          <span class="srv-head">
+            <span class="srv-ico">🇨🇱</span>
+            <span class="srv-title">Chile IMEI</span>
+          </span>
+          <span class="srv-sub">Gratis • Homolog. y robo</span>
         </button>
       </div>
 
-      <!-- Barra de usuario si ya inició sesión -->
-      <div id="authBar" class="auth-bar">
-        <div class="auth-user-info">
-          <img id="authAvatarImg" class="auth-avatar" style="display:none;" alt="">
-          <div id="authAvatarFallback" class="auth-avatar">U</div>
-          <div class="auth-meta">
-            <div id="authName" class="auth-name">Usuario</div>
-            <div id="authEmail" class="auth-email">correo@gmail.com</div>
-          </div>
-        </div>
-        <button class="btn-logout-chip" onclick="cerrarSesion()">Salir</button>
-      </div>
-
-      <!-- Gate de Google (solo para iCloud Pro o Xiaomi Pro sin sesión) -->
+      <!-- Gate de Google (solo para Apple FMI o Xiaomi Mi sin sesión) -->
       <div id="proGate" class="pro-gate">
-        <p id="proGateText">Inicia sesión con tu cuenta de Google autorizada para ejecutar consultas <b>Pro</b> en tiempo real.</p>
+        <p id="proGateText">Inicia sesión con tu cuenta de Google autorizada para ejecutar consultas <b>PRO</b> en tiempo real.</p>
         <div id="buttonDiv"></div>
       </div>
 
       <!-- Formulario unificado -->
       <div id="queryForm">
-        <p id="inputLabel" class="section-label">2. Ingresa IMEI o número de serie</p>
+        <p id="inputLabel" class="section-label">INGRESA EL IMEI</p>
 
         <div class="input-box">
           <input
@@ -979,7 +1134,7 @@
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
-            placeholder="IMEI (15 núm) o Serial..."
+            placeholder="Ej: 350290891884028"
             oninput="validarEnVivo()"
             onkeydown="if(event.key==='Enter') ejecutarConsulta()"
           >
@@ -989,8 +1144,10 @@
           </div>
         </div>
 
-        <div class="input-helper">
-          <span id="valStatus" class="val-status">Acepta 15 dígitos o Serial (10-12)</span>
+        <div id="valStatus" class="val-status"></div>
+
+        <div id="recentRow" class="recent-row">
+          <span class="recent-label">Reciente:</span>
           <button type="button" id="lastChip" class="last-chip" onclick="usarUltimoImei()"></button>
         </div>
 
@@ -999,22 +1156,16 @@
         </button>
 
         <div id="chileNote" class="chile-note">
-          Consulta directa en tiempo real contra la base BDC / Multibanda de Chile.
+          Consulta en tiempo real contra la base BDC / Multibanda de Chile.
         </div>
       </div>
     </section>
 
-    <!-- TARJETA PROMO ACCESO PRO -->
-    <section class="pro-promo-card">
-      <div class="promo-top">
-        <div>
-          <h3>🚀 ¿Quieres ser Pro?</h3>
-          <p>Activa tu cuenta de Google para desbloquear consultas <b>iCloud / FMI</b> y <b>Xiaomi Mi Account</b> en tiempo real.</p>
-        </div>
-        <span class="pro-pill">★ PRO</span>
-      </div>
-      <a href="https://wa.me/56920262611?text=Hola%20Javi,%20quiero%20ser%20usuario%20Pro%20en%200xJavi" target="_blank" rel="noopener" class="btn-outline-pro">
-        Comunícate por WhatsApp
+    <!-- FRANJA COMPACTA ACCESO PRO -->
+    <section class="pro-strip">
+      <span class="pro-strip-text"><span class="pro-star">★</span>¿Quieres consultas PRO (iCloud y Xiaomi)?</span>
+      <a href="https://wa.me/56920262611?text=Hola%20Javi,%20quiero%20ser%20usuario%20Pro%20en%200xJavi" target="_blank" rel="noopener" class="pro-strip-link">
+        Activar por WhatsApp →
       </a>
     </section>
 
@@ -1175,6 +1326,38 @@
 
   window.addEventListener("hashchange", sincronizarVistaDesdeHash);
 
+  document.addEventListener("click", (e) => {
+    const wrap = document.getElementById("userMenuWrap");
+    if (wrap && !wrap.contains(e.target)) {
+      cerrarUserMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarUserMenu();
+  });
+
+  function toggleUserMenu(e) {
+    if (e) e.stopPropagation();
+    const pop = document.getElementById("userPopover");
+    const btn = document.getElementById("userMenuBtn");
+    const abierto = pop.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(abierto));
+  }
+
+  function cerrarUserMenu() {
+    const pop = document.getElementById("userPopover");
+    const btn = document.getElementById("userMenuBtn");
+    if (pop) pop.classList.remove("open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function irALoginPro() {
+    cerrarUserMenu();
+    cambiarVista("check");
+    seleccionarServicio("icloud");
+  }
+
   function sincronizarVistaDesdeHash() {
     const h = window.location.hash;
     if (h === "#frp") cambiarVista("frp", false);
@@ -1229,31 +1412,25 @@
     const chileNote = document.getElementById("chileNote");
 
     input.className = "input-field";
+    label.textContent = "INGRESA EL IMEI";
+    input.placeholder = "Ej: 350290891884028";
     chileNote.style.display = "none";
 
     if (modo === "demo") {
       btn.className = "btn-primary demo-theme";
       btn.textContent = "Consultar Modelo";
-      label.textContent = "2. Ingresa IMEI o número de serie";
-      input.placeholder = "IMEI (15 núm) o Serial...";
     } else if (modo === "icloud") {
       input.classList.add("mode-pro");
       btn.className = "btn-primary pro-theme";
-      btn.textContent = "Consultar Estado iCloud";
-      label.textContent = "2. Ingresa IMEI o Serial de Apple";
-      input.placeholder = "IMEI (15 núm) o Serial Apple...";
+      btn.textContent = "Consultar Apple FMI";
     } else if (modo === "xiaomi") {
       input.classList.add("mode-xiaomi");
       btn.className = "btn-primary xiaomi-theme";
-      btn.textContent = "Consultar Xiaomi Mi Account";
-      label.textContent = "2. Ingresa IMEI o Código de bloqueo Xiaomi";
-      input.placeholder = "IMEI (15 núm) o Lock Code...";
+      btn.textContent = "Consultar Xiaomi Mi";
     } else if (modo === "chile") {
       input.classList.add("mode-chile");
       btn.className = "btn-primary chile-theme";
       btn.textContent = "Consultar Estado en Chile";
-      label.textContent = "2. Ingresa el IMEI de 15 dígitos";
-      input.placeholder = "Solo IMEI de 15 dígitos...";
       chileNote.style.display = "block";
     }
 
@@ -1269,7 +1446,7 @@
     document.getElementById("queryForm").style.display = (necesitaPro && !tieneSesion) ? "none" : "block";
 
     if (necesitaPro && !tieneSesion) {
-      const nombreServicio = modoServicio === "xiaomi" ? "Xiaomi Mi Account" : "iCloud / Find My iPhone";
+      const nombreServicio = modoServicio === "xiaomi" ? "Xiaomi Mi Account" : "Apple FMI / iCloud";
       document.getElementById("proGateText").innerHTML =
         `Inicia sesión con tu cuenta de Google autorizada para consultar <b>${nombreServicio}</b> en tiempo real.`;
       inicializarGoogle();
@@ -1328,13 +1505,21 @@
 
   function actualizarUIUsuario() {
     const authBar = document.getElementById("authBar");
+    const authGuest = document.getElementById("authGuest");
+    const img = document.getElementById("authAvatarImg");
+    const fb = document.getElementById("authAvatarFallback");
+    const guestIcon = document.getElementById("guestAvatarIcon");
+    const triggerBtn = document.getElementById("userMenuBtn");
+
     if (googleToken && googleEmail) {
       authBar.style.display = "flex";
+      if (authGuest) authGuest.style.display = "none";
+      if (guestIcon) guestIcon.style.display = "none";
+      if (triggerBtn) triggerBtn.classList.add("is-logged");
+
       document.getElementById("authName").textContent = googleName || "Usuario";
       document.getElementById("authEmail").textContent = googleEmail;
 
-      const img = document.getElementById("authAvatarImg");
-      const fb = document.getElementById("authAvatarFallback");
       if (googlePic) {
         img.src = googlePic;
         img.style.display = "block";
@@ -1346,11 +1531,17 @@
       }
     } else {
       authBar.style.display = "none";
+      if (authGuest) authGuest.style.display = "flex";
+      if (img) img.style.display = "none";
+      if (fb) fb.style.display = "none";
+      if (guestIcon) guestIcon.style.display = "block";
+      if (triggerBtn) triggerBtn.classList.remove("is-logged");
     }
     actualizarVisibilidadPro();
   }
 
   function cerrarSesion(mensaje) {
+    cerrarUserMenu();
     localStorage.removeItem("0xjavi_gtoken");
     localStorage.removeItem("0xjavi_gemail");
     localStorage.removeItem("0xjavi_gname");
@@ -1403,7 +1594,7 @@
     return { ok: false, tipo: "invalido" };
   }
 
-  function validarEnVivo() {
+  function validarEnVivo(forzarError = false) {
     const input = document.getElementById("imeiInput");
     const limpio = limpiarValor(input.value);
     if (input.value !== limpio) input.value = limpio;
@@ -1417,27 +1608,21 @@
 
     const v = validarTipoEntrada(limpio);
     status.className = "val-status";
+    status.textContent = "";
 
-    if (v.tipo === "vacio") {
-      status.textContent = modoServicio === "chile"
-        ? "Requiere IMEI válido de 15 dígitos"
-        : "Acepta 15 dígitos o Serial (10-12)";
-    } else if (v.tipo === "imei") {
-      status.textContent = "✓ IMEI válido (15 dígitos)";
-      status.classList.add("ok");
-    } else if (v.tipo === "serial") {
-      status.textContent = `✓ Serial / Código (${limpio.length} car.)`;
-      status.classList.add("ok");
-    } else if (v.tipo === "imei_invalido") {
-      status.textContent = "✕ Dígito verificador de IMEI incorrecto";
+    if (v.tipo === "imei_invalido") {
+      status.textContent = "Dígito verificador de IMEI incorrecto.";
       status.classList.add("err");
     } else if (v.tipo === "solo_imei_cl") {
-      status.textContent = "✕ Chile solo acepta IMEI numérico (15 díg.)";
+      status.textContent = "Chile solo acepta IMEI numérico de 15 dígitos.";
       status.classList.add("err");
-    } else if (v.tipo === "en_progreso") {
-      status.textContent = `${v.len}/15 dígitos...`;
-    } else {
-      status.textContent = "Formato no reconocido";
+    } else if (v.tipo === "invalido") {
+      status.textContent = "Formato de IMEI o Serial no válido.";
+      status.classList.add("err");
+    } else if (forzarError && !v.ok) {
+      status.textContent = modoServicio === "chile"
+        ? "Ingresa un IMEI numérico válido de 15 dígitos."
+        : "Ingresa un IMEI válido o Serial de 10 a 12 caracteres.";
       status.classList.add("err");
     }
   }
@@ -1484,12 +1669,13 @@
   }
 
   function actualizarUltimoChip() {
+    const row = document.getElementById("recentRow");
     const chip = document.getElementById("lastChip");
     if (ultimoImeiConsultado) {
-      chip.textContent = "↺ " + ultimoImeiConsultado;
-      chip.style.display = "inline-block";
+      chip.textContent = ultimoImeiConsultado;
+      if (row) row.style.display = "flex";
     } else {
-      chip.style.display = "none";
+      if (row) row.style.display = "none";
     }
   }
 
@@ -1511,8 +1697,8 @@
 
   function obtenerTituloModal() {
     if (modoServicio === "demo") return "📱 Consulta de Modelo";
-    if (modoServicio === "icloud") return "🔒 Estado iCloud / FMI";
-    if (modoServicio === "xiaomi") return "🟠 Xiaomi Mi Account";
+    if (modoServicio === "icloud") return "🔒 Estado Apple FMI";
+    if (modoServicio === "xiaomi") return "🛡️ Xiaomi Mi Account";
     if (modoServicio === "chile") return "🇨🇱 Estado IMEI Chile";
     return "Resultado";
   }
@@ -1597,7 +1783,6 @@
     const bandas = (d.bandas_equipo || "").trim();
     const saeMsg = d.radioDifusion && d.radioDifusion.message ? String(d.radioDifusion.message).trim() : "";
 
-    // Semáforo de 3 niveles para Chile
     const bloqueadoClaro = /bloqueado/i.test(estadoClaro) && !/desbloqueado/i.test(estadoClaro);
     const motivoGrave = /(robo|robado|hurto|extrav|p[eé]rdida|bloqueo)/i.test(motivo);
     const sinInscripcion = !estadoBdc && !homologacion && !estadoClaro && !motivo;
@@ -1710,9 +1895,10 @@
     const validacion = validarTipoEntrada(imeiOSerial);
 
     if (!validacion.ok) {
+      validarEnVivo(true);
       mostrarToast(modoServicio === "chile"
         ? "⚠️ Ingresa un IMEI numérico válido de 15 dígitos."
-        : "⚠️ Ingresa un IMEI (15 núm) o Serial válido (10-12).");
+        : "⚠️ Ingresa un IMEI o Serial válido.");
       return;
     }
 
@@ -1735,7 +1921,6 @@
 
     try {
       if (modoServicio === "chile") {
-        // Consulta directa desde el navegador (evita 403 en Cloudflare)
         const fd = new FormData();
         fd.append("imei", imeiOSerial);
         fd.append("lang", "ES");
