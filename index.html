@@ -30,6 +30,8 @@
     --blue-soft: rgba(59, 130, 246, 0.15);
     --orange: #f97316;
     --orange-soft: rgba(249, 115, 22, 0.15);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
     --cyan: #06b6d4;
     --cyan-soft: rgba(6, 182, 212, 0.15);
     --red: #ef4444;
@@ -753,7 +755,7 @@
     padding: 14px;
     border-radius: 12px;
     font-weight: 800;
-    font-size: 14.5px;
+    font-size: 14px;
     letter-spacing: 0.3px;
     margin-bottom: 14px;
     text-align: center;
@@ -763,6 +765,12 @@
     background: var(--red-soft);
     border: 1px solid rgba(239, 68, 68, 0.45);
     color: #fca5a5;
+  }
+  .verdict-warn {
+    display: flex;
+    background: var(--amber-soft);
+    border: 1px solid rgba(245, 158, 11, 0.48);
+    color: #fcd34d;
   }
   .verdict-off {
     display: flex;
@@ -812,6 +820,13 @@
   .pill-red {
     background: var(--red-soft);
     color: #f87171;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+  .pill-amber {
+    background: var(--amber-soft);
+    color: #fbbf24;
     padding: 2px 7px;
     border-radius: 6px;
     font-weight: 800;
@@ -984,7 +999,7 @@
         </button>
 
         <div id="chileNote" class="chile-note">
-          Consulta directa de homologación y estado de bloqueo en Chile en tiempo real.
+          Consulta directa en tiempo real contra la base BDC / Multibanda de Chile.
         </div>
       </div>
     </section>
@@ -1073,6 +1088,7 @@
   // ==========================================================
   const WORKER_URL = "https://javicheck.javiersuarezvillasmil.workers.dev";
   const GOOGLE_CLIENT_ID = "796596938001-u9kj135q3cu8u5mu0f3hmhggesg1t2i4.apps.googleusercontent.com";
+  const CLARO_API_URL = "https://migracion.clarochilepromociones.com/consulta_imei/inc/registros.php";
 
   // IMPORTANTE: Reemplaza "28" por el Service ID exacto de Xiaomi Mi Account en tu panel Sickw
   const XIAOMI_SERVICE_ID = "28";
@@ -1089,7 +1105,7 @@
         { nombre: "Bloqueo PIN", sub: "Smart Lock / Pantalla", icono: "🔐", url: "intent://com.google.android.gms/#Intent;scheme=promote_smartlock_scheme;end" },
         { nombre: "Google App", sub: "Búsqueda rápida", icono: "🔍", url: "intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;end" },
         { nombre: "YouTube", sub: "Abrir app directa", icono: "▶️", url: "intent://com.google.android.youtube/#Intent;scheme=android-app;end" },
-        { nombre: "Archivos", sub: "Documents UI", icono: "📁", url: "intent://com.google.android.documentsui/#Intent;scheme=android-app;end" },
+        { nombre: "Archivos", sub: "Documents UI", icono: "📁", url: "intent://com.android.documentsui/#Intent;scheme=android-app;end" },
         { nombre: "Activity Launcher", sub: "Play Store", icono: "🚀", url: "intent://details?id=de.szalkowski.activitylauncher#Intent;scheme=market;package=com.android.vending;end" }
       ]
     },
@@ -1484,13 +1500,12 @@
   }
 
   // ==========================================================
-  // CONSULTA AL WORKER Y RENDER DE RESULTADOS
+  // CONSULTA Y RENDER DE RESULTADOS (WORKER + CLARO DIRECTO)
   // ==========================================================
   function obtenerServiceIdReal() {
     if (modoServicio === "demo") return "demo";
     if (modoServicio === "icloud") return ICLOUD_SERVICE_ID;
     if (modoServicio === "xiaomi") return XIAOMI_SERVICE_ID;
-    if (modoServicio === "chile") return "chile";
     return "demo";
   }
 
@@ -1525,8 +1540,114 @@
 
   function resaltarEstado(textoSeguro) {
     return textoSeguro
-      .replace(/\b(ON|LOCKED|LOST MODE|LOST|BLACKLISTED|STOLEN|ROBADO|BLOQUEADO|INHABILITADO)\b/gi, '<span class="pill-red">$1</span>')
-      .replace(/\b(OFF|UNLOCKED|CLEAN|HABILITADO|HOMOLOGADO)\b/gi, '<span class="pill-green">$1</span>');
+      .replace(/\b(ON|LOCKED|LOST MODE|LOST|BLACKLISTED|STOLEN|ROBADO|ROBO|HURTO|EXTRAV[IÍ]O|BLOQUEADO|INHABILITADO)\b/gi, '<span class="pill-red">$1</span>')
+      .replace(/\b(MORA EQUIPO|MORA)\b/gi, '<span class="pill-amber">$1</span>')
+      .replace(/\b(OFF|UNLOCKED|CLEAN|ACTIVO|EQUIPO DESBLOQUEADO|DESBLOQUEADO|HABILITADO|HOMOLOGADO)\b/gi, '<span class="pill-green">$1</span>');
+  }
+
+  function formatearFechaClaro(raw) {
+    const s = String(raw || "").trim();
+    if (/^\d{12}$/.test(s)) {
+      return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)} ${s.slice(8, 10)}:${s.slice(10, 12)}`;
+    }
+    if (/^\d{8}$/.test(s)) {
+      return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+    }
+    return s;
+  }
+
+  function marcarHoraConsulta() {
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    document.getElementById("timestampNote").textContent = "Consultado en vivo • " + hora;
+  }
+
+  function renderResultadoClaro(rawText, imeiConsultado) {
+    const verdict = document.getElementById("verdictBanner");
+    const contenedor = document.getElementById("resultRows");
+    verdict.className = "verdict-banner";
+    verdict.textContent = "";
+    contenedor.innerHTML = "";
+
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch (e) {
+      renderResultado(rawText || "⚠️ Respuesta inesperada del servidor de Claro.");
+      return;
+    }
+
+    const lista = Array.isArray(parsed) ? parsed : [parsed];
+    const d = lista.find(item =>
+      item && typeof item === "object" &&
+      ("estado" in item || "homologacion" in item || "estado_claro" in item || "cod_motivo" in item)
+    ) || lista[lista.length - 1] || {};
+
+    const estadoBdc = (d.estado || "").trim();
+    const homologacion = (d.homologacion || "").trim();
+    const estadoClaro = (d.estado_claro || "").trim();
+    const motivo = (d.cod_motivo || "").trim();
+    const compania = (d.cod_company || "").trim();
+    const fechaBloqueo = formatearFechaClaro(d.fecha_bloqueo);
+    const tipoInscripcion = (d.tipoInscripcion || "").trim();
+    const fechaInscripcion = (d.fechaInscripcion || "").trim();
+    const fechaVencimiento = (d.fechaVencimiento || "").trim();
+    const baseOabi = (d.baseOabi || "").trim();
+    const marcaModelo = [d.marca, d.modelo].map(x => (x || "").trim()).filter(Boolean).join(" ");
+    const bandas = (d.bandas_equipo || "").trim();
+    const saeMsg = d.radioDifusion && d.radioDifusion.message ? String(d.radioDifusion.message).trim() : "";
+
+    // Semáforo de 3 niveles para Chile
+    const bloqueadoClaro = /bloqueado/i.test(estadoClaro) && !/desbloqueado/i.test(estadoClaro);
+    const motivoGrave = /(robo|robado|hurto|extrav|p[eé]rdida|bloqueo)/i.test(motivo);
+    const sinInscripcion = !estadoBdc && !homologacion && !estadoClaro && !motivo;
+    const noActivoBdc = estadoBdc && !/(activo|habilitado|homologado)/i.test(estadoBdc);
+
+    if (sinInscripcion) {
+      verdict.classList.add("verdict-on");
+      verdict.textContent = "🔴 IMEI NO INSCRITO / SIN REGISTRO EN BDC";
+    } else if (bloqueadoClaro || motivoGrave || noActivoBdc) {
+      verdict.classList.add("verdict-on");
+      verdict.textContent = motivo
+        ? `🔴 BLOQUEADO / REPORTE: ${motivo.toUpperCase()}`
+        : "🔴 EQUIPO BLOQUEADO / NO HABILITADO";
+    } else if (motivo) {
+      verdict.classList.add("verdict-warn");
+      verdict.textContent = `⚠️ REPORTE DETECTADO: ${motivo.toUpperCase()}`;
+    } else {
+      verdict.classList.add("verdict-off");
+      verdict.textContent = "🟢 HOMOLOGADO Y LIMPIO EN CHILE";
+    }
+
+    const filas = [];
+    filas.push(["IMEI", d.imeiNumber || imeiConsultado]);
+    if (marcaModelo) filas.push(["Equipo", marcaModelo]);
+    if (estadoBdc) filas.push(["Estado BDC", estadoBdc]);
+    if (homologacion) filas.push(["Homologación", homologacion]);
+    if (estadoClaro) filas.push(["Estado Claro", estadoClaro]);
+    if (motivo) filas.push(["Motivo reporte", motivo]);
+    if (compania) filas.push(["Operadora reporte", compania]);
+    if (fechaBloqueo) filas.push(["Fecha reporte", fechaBloqueo]);
+    if (tipoInscripcion) filas.push(["Inscripción", tipoInscripcion]);
+    if (fechaInscripcion) filas.push(["Fecha inscripción", fechaInscripcion]);
+    if (fechaVencimiento) filas.push(["Vencimiento", fechaVencimiento]);
+    if (bandas) filas.push(["Bandas", bandas]);
+    if (saeMsg) filas.push(["Alerta SAE", saeMsg]);
+    if (baseOabi) filas.push(["Base", baseOabi]);
+
+    if (filas.length <= 1) {
+      filas.push(["Detalle", "El IMEI no presenta registro de homologación en la base consultada."]);
+    }
+
+    contenedor.innerHTML = filas.map(([k, v]) => `
+      <div class="res-row">
+        <span class="res-key">${escapeHtml(k)}</span>
+        <span class="res-val">${resaltarEstado(escapeHtml(v))}</span>
+      </div>
+    `).join("");
+
+    ultimoTextoPlano = filas.map(([k, v]) => `${k}: ${v}`).join("\n");
+    marcarHoraConsulta();
   }
 
   function renderResultado(rawHtml) {
@@ -1539,36 +1660,21 @@
     verdict.className = "verdict-banner";
     verdict.textContent = "";
 
-    if (modoServicio === "chile") {
-      const conBloqueo = /\b(robado|robo|extrav[ií]o|bloqueado|inhabilitado|no\s+(?:est[aá]\s+)?(?:homologado|habilitado|registrado))\b/i.test(textoPlano) &&
-                         !/\b(no\s+(?:se\s+encuentra\s+)?bloqueado|sin\s+bloqueo)\b/i.test(textoPlano);
-      const sinBloqueo = /\b(sin\s+bloqueo|no\s+(?:tiene|presenta|registra)\s+bloqueo|habilitado|homologado|compatible)\b/i.test(textoPlano) &&
-                         !/\bno\s+(?:est[aá]\s+)?(?:homologado|habilitado|registrado)\b/i.test(textoPlano);
+    const esOn = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(on|locked)\b/i.test(textoPlano) ||
+                 /\b(lost mode|lost|blacklisted|stolen)\b/i.test(textoPlano);
+    const esOff = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(off|unlocked)\b/i.test(textoPlano) ||
+                  /\bclean\b/i.test(textoPlano);
 
-      if (conBloqueo) {
-        verdict.classList.add("verdict-on");
-        verdict.textContent = "🔴 ALERTA: BLOQUEADO / NO HABILITADO";
-      } else if (sinBloqueo) {
-        verdict.classList.add("verdict-off");
-        verdict.textContent = "🟢 HABILITADO / HOMOLOGADO EN CHILE";
-      }
-    } else {
-      const esOn = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(on|locked)\b/i.test(textoPlano) ||
-                   /\b(lost mode|lost|blacklisted|stolen)\b/i.test(textoPlano);
-      const esOff = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(off|unlocked)\b/i.test(textoPlano) ||
-                    /\bclean\b/i.test(textoPlano);
-
-      if (esOn) {
-        verdict.classList.add("verdict-on");
-        verdict.textContent = modoServicio === "xiaomi"
-          ? "🔴 MI ACCOUNT / FIND DEVICE: ON"
-          : "🔴 FIND MY / BLOQUEO: ON";
-      } else if (esOff) {
-        verdict.classList.add("verdict-off");
-        verdict.textContent = modoServicio === "xiaomi"
-          ? "🟢 MI ACCOUNT / FIND DEVICE: OFF"
-          : "🟢 FIND MY / ESTADO: OFF";
-      }
+    if (esOn) {
+      verdict.classList.add("verdict-on");
+      verdict.textContent = modoServicio === "xiaomi"
+        ? "🔴 MI ACCOUNT / FIND DEVICE: ON"
+        : "🔴 FIND MY / BLOQUEO: ON";
+    } else if (esOff) {
+      verdict.classList.add("verdict-off");
+      verdict.textContent = modoServicio === "xiaomi"
+        ? "🟢 MI ACCOUNT / FIND DEVICE: OFF"
+        : "🟢 FIND MY / ESTADO: OFF";
     }
 
     const lineas = textoPlano.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -1594,9 +1700,7 @@
       });
     }
 
-    const ahora = new Date();
-    const hora = ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    document.getElementById("timestampNote").textContent = "Consultado en vivo • " + hora;
+    marcarHoraConsulta();
   }
 
   async function ejecutarConsulta() {
@@ -1617,7 +1721,6 @@
       return;
     }
 
-    const serviceId = obtenerServiceIdReal();
     consultando = true;
     const btn = document.getElementById("btnConsultar");
     const textoOriginal = btn.textContent;
@@ -1631,22 +1734,37 @@
     abrirModalCargando(imeiOSerial);
 
     try {
-      const url = `${WORKER_URL}?imei=${encodeURIComponent(imeiOSerial)}&service=${encodeURIComponent(serviceId)}&gtoken=${encodeURIComponent(googleToken)}`;
-      const response = await fetch(url);
-      const data = await response.text();
+      if (modoServicio === "chile") {
+        // Consulta directa desde el navegador (evita 403 en Cloudflare)
+        const fd = new FormData();
+        fd.append("imei", imeiOSerial);
+        fd.append("lang", "ES");
 
-      if (response.status === 401 || response.status === 403) {
-        cerrarModal();
-        cerrarSesion(data);
-        return;
+        const claroRes = await fetch(CLARO_API_URL, { method: "POST", body: fd });
+        if (!claroRes.ok) {
+          throw new Error(`Servidor de Claro respondió HTTP ${claroRes.status}`);
+        }
+        const rawClaro = await claroRes.text();
+        renderResultadoClaro(rawClaro, imeiOSerial);
+      } else {
+        const serviceId = obtenerServiceIdReal();
+        const url = `${WORKER_URL}?imei=${encodeURIComponent(imeiOSerial)}&service=${encodeURIComponent(serviceId)}&gtoken=${encodeURIComponent(googleToken)}`;
+        const response = await fetch(url);
+        const data = await response.text();
+
+        if (response.status === 401 || response.status === 403) {
+          cerrarModal();
+          cerrarSesion(data);
+          return;
+        }
+        renderResultado(data);
       }
 
-      renderResultado(data);
       document.getElementById("loaderState").style.display = "none";
       document.getElementById("resultState").style.display = "block";
       document.getElementById("sheetFooter").style.display = "grid";
     } catch (err) {
-      renderResultado("❌ Error de conexión al consultar el servidor.");
+      renderResultado(`❌ Error de conexión: ${err.message || "No se pudo consultar el servicio."}`);
       document.getElementById("loaderState").style.display = "none";
       document.getElementById("resultState").style.display = "block";
       document.getElementById("sheetFooter").style.display = "grid";
