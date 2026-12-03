@@ -5,17 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>0xJavi • Herramientas Técnicas</title>
 
-<meta name="theme-color" content="#09090b">
+<meta id="metaThemeColor" name="theme-color" content="#09090b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="0xJavi">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href='data:application/manifest+json;utf-8,{"name":"0xJavi Check","short_name":"0xJavi","display":"standalone","background_color":"#09090b","theme_color":"#09090b"}'>
+
+<script>
+  (function() {
+    const saved = localStorage.getItem("0xjavi_theme") || "dark";
+    if (saved === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", "#f4f4f7");
+    }
+  })();
+</script>
+
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
   :root {
     --bg: #09090b;
+    --bg-glow: rgba(6, 182, 212, 0.11);
     --surface: #121215;
     --surface-2: #18181c;
     --surface-3: #222228;
@@ -37,6 +50,28 @@
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
+  [data-theme="light"] {
+    --bg: #f4f4f7;
+    --bg-glow: rgba(8, 145, 178, 0.09);
+    --surface: #ffffff;
+    --surface-2: #f0f1f5;
+    --surface-3: #e4e6ee;
+    --border: rgba(9, 9, 11, 0.09);
+    --border-strong: rgba(9, 9, 11, 0.16);
+    --text: #09090b;
+    --text-muted: #52525b;
+    --text-dim: #71717a;
+    --green: #059669;
+    --green-soft: rgba(5, 150, 105, 0.12);
+    --cyan: #0891b2;
+    --cyan-bright: #0e7490;
+    --cyan-soft: rgba(8, 145, 178, 0.12);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.14);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.12);
+  }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -46,11 +81,12 @@
     margin: 0;
     padding: 0;
     background-color: var(--bg);
-    background-image: radial-gradient(circle at 50% -12%, rgba(6, 182, 212, 0.11), transparent 48%);
+    background-image: radial-gradient(circle at 50% -12%, var(--bg-glow), transparent 48%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .app-shell {
@@ -59,13 +95,13 @@
     padding: 16px 18px 40px 18px;
   }
 
-  /* ================= HEADER Y MENÚ DE USUARIO ================= */
+  /* ================= HEADER Y CONTROLES ================= */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 4px 0 18px 0;
-    gap: 10px;
+    gap: 8px;
   }
 
   .brand {
@@ -118,7 +154,7 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -127,7 +163,7 @@
     align-items: center;
     gap: 6px;
     height: 36px;
-    padding: 0 12px;
+    padding: 0 11px;
     border-radius: 999px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -141,6 +177,35 @@
     background: var(--surface-2);
     color: var(--text);
   }
+
+  .icon-btn-top {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+  }
+  .icon-btn-top:active {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .icon-btn-top svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Visibilidad de íconos Sol/Luna sin parpadeo */
+  #iconSun { display: block; }
+  #iconMoon { display: none; }
+  [data-theme="light"] #iconSun { display: none; }
+  [data-theme="light"] #iconMoon { display: block; }
 
   .user-menu-wrap {
     position: relative;
@@ -208,6 +273,10 @@
     z-index: 600;
     animation: popDown 0.15s ease-out;
   }
+  [data-theme="light"] .user-popover {
+    background: var(--surface);
+    box-shadow: 0 14px 36px rgba(9, 9, 11, 0.14);
+  }
   .user-popover.open {
     display: block;
   }
@@ -258,6 +327,11 @@
     border-radius: 9px;
     cursor: pointer;
   }
+  [data-theme="light"] .btn-logout-chip {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.07);
+    border-color: rgba(220, 38, 38, 0.24);
+  }
   .btn-logout-chip:active {
     background: rgba(239, 68, 68, 0.18);
   }
@@ -301,6 +375,9 @@
     border-radius: 12px;
     margin-bottom: 22px;
   }
+  [data-theme="light"] .main-nav {
+    background: var(--surface-2);
+  }
 
   .nav-pill {
     border: none;
@@ -322,6 +399,10 @@
     background: var(--surface-3);
     color: var(--text);
   }
+  [data-theme="light"] .nav-pill.active {
+    background: var(--surface);
+    box-shadow: 0 1px 4px rgba(9, 9, 11, 0.08);
+  }
 
   .view-section { display: none; animation: fadeSlide 0.18s ease; }
   .view-section.active { display: block; }
@@ -331,7 +412,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ================= FLUJO DE CHEQUEOS (SIN CAJA EXTERIOR) ================= */
+  /* ================= FLUJO DE CHEQUEOS ================= */
   .check-section {
     padding: 0;
     margin-bottom: 22px;
@@ -410,6 +491,11 @@
     color: #67e8f9;
     border: 1px solid rgba(6, 182, 212, 0.22);
   }
+  [data-theme="light"] .service-option .srv-tag {
+    background: rgba(8, 145, 178, 0.1);
+    color: #0e7490;
+    border-color: rgba(8, 145, 178, 0.24);
+  }
 
   /* Estado activo unificado en cian limpio */
   .service-option.selected-demo,
@@ -419,6 +505,14 @@
     border-color: rgba(34, 211, 238, 0.72);
     background: linear-gradient(180deg, rgba(6, 182, 212, 0.13) 0%, rgba(18, 18, 21, 0.96) 100%);
     box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.18), 0 8px 20px -12px rgba(6, 182, 212, 0.45);
+  }
+  [data-theme="light"] .service-option.selected-demo,
+  [data-theme="light"] .service-option.selected-pro,
+  [data-theme="light"] .service-option.selected-xiaomi,
+  [data-theme="light"] .service-option.selected-chile {
+    border-color: rgba(8, 145, 178, 0.75);
+    background: linear-gradient(180deg, rgba(8, 145, 178, 0.1) 0%, #ffffff 100%);
+    box-shadow: 0 0 0 1px rgba(8, 145, 178, 0.18), 0 6px 16px -10px rgba(8, 145, 178, 0.35);
   }
 
   .service-option.selected-demo .srv-ico,
@@ -492,6 +586,13 @@
     border-color: rgba(34, 211, 238, 0.7);
     box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
   }
+  [data-theme="light"] .input-field:focus,
+  [data-theme="light"] .input-field.mode-pro:focus,
+  [data-theme="light"] .input-field.mode-xiaomi:focus,
+  [data-theme="light"] .input-field.mode-chile:focus {
+    border-color: rgba(8, 145, 178, 0.75);
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
+  }
 
   .input-actions {
     position: absolute;
@@ -526,6 +627,9 @@
     font-weight: 500;
     margin: -2px 0 10px 2px;
   }
+  [data-theme="light"] .val-status {
+    color: #dc2626;
+  }
   .val-status.err {
     display: block;
   }
@@ -555,7 +659,7 @@
     transition: border-color 0.15s, color 0.15s;
   }
   .last-chip:active {
-    border-color: rgba(34, 211, 238, 0.5);
+    border-color: var(--cyan);
     color: var(--text);
   }
 
@@ -592,12 +696,25 @@
     box-shadow: 0 10px 24px -10px rgba(6, 182, 212, 0.6);
   }
 
+  [data-theme="light"] .btn-primary.demo-theme {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.5);
+  }
+  [data-theme="light"] .btn-primary.pro-theme,
+  [data-theme="light"] .btn-primary.xiaomi-theme,
+  [data-theme="light"] .btn-primary.chile-theme {
+    background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -8px rgba(8, 145, 178, 0.5);
+  }
+
   .chile-note {
     display: none;
     margin-top: 9px;
     font-size: 11px;
     color: var(--text-dim);
-    opacity: 0.72;
+    opacity: 0.78;
     text-align: center;
     line-height: 1.35;
   }
@@ -613,6 +730,9 @@
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid var(--border);
+  }
+  [data-theme="light"] .pro-strip {
+    background: var(--surface);
   }
 
   .pro-strip-text {
@@ -633,6 +753,9 @@
     text-decoration: none;
     white-space: nowrap;
     margin-left: auto;
+  }
+  [data-theme="light"] .pro-strip-link {
+    color: #0e7490;
   }
   .pro-strip-link:active {
     opacity: 0.75;
@@ -780,7 +903,7 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .btn-download:active { background: var(--green); color: #022c22; border-color: var(--green); }
+  .btn-download:active { background: var(--green); color: #ffffff; border-color: var(--green); }
 
   .empty-apps {
     text-align: center;
@@ -802,6 +925,9 @@
     justify-content: center;
     padding: 12px;
   }
+  [data-theme="light"] .modal-backdrop {
+    background: rgba(9, 9, 11, 0.45);
+  }
   .modal-backdrop.open { display: flex; }
 
   @media (min-width: 520px) {
@@ -820,6 +946,9 @@
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme="light"] .sheet {
+    box-shadow: 0 24px 60px rgba(9, 9, 11, 0.22);
   }
 
   @keyframes sheetUp {
@@ -900,6 +1029,19 @@
     color: #6ee7b7;
   }
 
+  [data-theme="light"] .verdict-on {
+    color: #b91c1c;
+    border-color: rgba(220, 38, 38, 0.32);
+  }
+  [data-theme="light"] .verdict-warn {
+    color: #b45309;
+    border-color: rgba(217, 119, 6, 0.35);
+  }
+  [data-theme="light"] .verdict-off {
+    color: #047857;
+    border-color: rgba(5, 150, 105, 0.32);
+  }
+
   .result-rows {
     background: var(--bg);
     border: 1px solid var(--border);
@@ -960,6 +1102,10 @@
     font-weight: 800;
   }
 
+  [data-theme="light"] .pill-red { color: #dc2626; }
+  [data-theme="light"] .pill-amber { color: #b45309; }
+  [data-theme="light"] .pill-green { color: #059669; }
+
   .timestamp-note {
     text-align: right;
     font-size: 11px;
@@ -985,6 +1131,7 @@
     cursor: pointer;
   }
   .btn-copy { background: var(--text); color: #09090b; }
+  [data-theme="light"] .btn-copy { background: #09090b; color: #ffffff; }
   .btn-recheck { background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong); }
 
   /* ================= TOAST FLOTANTE ================= */
@@ -993,14 +1140,14 @@
     top: 16px;
     left: 50%;
     transform: translateX(-50%) translateY(-80px);
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
+    background: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fafafa;
     padding: 11px 16px;
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     z-index: 2000;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     max-width: 92vw;
@@ -1015,7 +1162,7 @@
 
 <div class="app-shell">
 
-  <!-- BARRA SUPERIOR CON SOPORTE + AVATAR DE CUENTA -->
+  <!-- BARRA SUPERIOR CON SOPORTE + TEMA + AVATAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">0x</div>
@@ -1029,6 +1176,30 @@
       <a href="https://wa.me/56920262611" target="_blank" rel="noopener" class="btn-wa-top">
         Soporte
       </a>
+
+      <button
+        type="button"
+        id="themeToggleBtn"
+        class="icon-btn-top"
+        onclick="toggleTheme()"
+        aria-label="Cambiar tema claro u oscuro"
+        title="Cambiar tema"
+      >
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
 
       <div class="user-menu-wrap" id="userMenuWrap">
         <button
@@ -1256,7 +1427,7 @@
         { nombre: "Bloqueo PIN", sub: "Smart Lock / Pantalla", icono: "🔐", url: "intent://com.google.android.gms/#Intent;scheme=promote_smartlock_scheme;end" },
         { nombre: "Google App", sub: "Búsqueda rápida", icono: "🔍", url: "intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;end" },
         { nombre: "YouTube", sub: "Abrir app directa", icono: "▶️", url: "intent://com.google.android.youtube/#Intent;scheme=android-app;end" },
-        { nombre: "Archivos", sub: "Documents UI", icono: "📁", url: "intent://com.android.documentsui/#Intent;scheme=android-app;end" },
+        { nombre: "Archivos", sub: "Documents UI", icono: "📁", url: "intent://com.google.android.documentsui/#Intent;scheme=android-app;end" },
         { nombre: "Activity Launcher", sub: "Play Store", icono: "🚀", url: "intent://details?id=de.szalkowski.activitylauncher#Intent;scheme=market;package=com.android.vending;end" }
       ]
     },
@@ -1311,6 +1482,36 @@
   let googlePic = localStorage.getItem("0xjavi_gpic") || "";
 
   let toastTimer = null;
+
+  // ==========================================================
+  // TEMA CLARO / OSCURO
+  // ==========================================================
+  function obtenerTemaActual() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function aplicarTema(tema) {
+    const esClaro = tema === "light";
+    if (esClaro) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    localStorage.setItem("0xjavi_theme", tema);
+
+    const meta = document.getElementById("metaThemeColor");
+    if (meta) meta.setAttribute("content", esClaro ? "#f4f4f7" : "#09090b");
+
+    // Re-renderizar botón de Google si el gate PRO está visible
+    if (document.getElementById("proGate").style.display !== "none") {
+      inicializarGoogle();
+    }
+  }
+
+  function toggleTheme() {
+    const nuevoTema = obtenerTemaActual() === "light" ? "dark" : "light";
+    aplicarTema(nuevoTema);
+  }
 
   // ==========================================================
   // INICIALIZACIÓN
@@ -1466,7 +1667,7 @@
     if (btnDiv && document.getElementById("proGate").style.display !== "none") {
       btnDiv.innerHTML = "";
       google.accounts.id.renderButton(btnDiv, {
-        theme: "filled_black",
+        theme: obtenerTemaActual() === "light" ? "outline" : "filled_black",
         size: "large",
         shape: "pill",
         text: "signin_with"
