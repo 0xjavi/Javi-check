@@ -10,7 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="0xJavi">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href='data:application/manifest+json;utf-8,{"name":"0xJavi Check","short_name":"0xJavi","display":"standalone","background_color":"#09090b","theme_color":"#09090b"}'>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 
 <script>
   (function() {
@@ -560,7 +562,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px 88px 15px 14px;
+    padding: 15px 124px 15px 14px;
     color: var(--text);
     font-family: var(--mono);
     font-size: 15px;
@@ -1154,6 +1156,262 @@
     text-align: center;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ================= ESCÁNER + MODO LOTE + PWA ================= */
+  .mini-action.scan-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    color: var(--cyan-bright);
+    border-color: rgba(6, 182, 212, 0.3);
+  }
+  [data-theme="light"] .mini-action.scan-btn {
+    color: var(--cyan);
+    border-color: rgba(8, 145, 178, 0.32);
+  }
+  .mini-action.scan-btn svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+  }
+
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 10px 2px;
+    gap: 8px;
+  }
+  .label-row .section-label {
+    margin: 0;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .mode-switch-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-switch-btn.active {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  [data-theme="light"] .mode-switch-btn.active {
+    background: var(--surface-2);
+  }
+
+  .batch-box {
+    display: none;
+    margin-bottom: 10px;
+  }
+  .batch-textarea {
+    width: 100%;
+    min-height: 116px;
+    resize: vertical;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .batch-textarea::placeholder {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    text-transform: none;
+    color: var(--text-dim);
+    opacity: 0.75;
+    font-size: 12.5px;
+  }
+  .batch-textarea:focus {
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
+  }
+  .batch-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .batch-count {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .batch-count.has-valid {
+    color: var(--cyan-bright);
+  }
+  [data-theme="light"] .batch-count.has-valid {
+    color: var(--cyan);
+  }
+  .batch-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  /* Modal de Escáner */
+  .scanner-sheet {
+    max-width: 440px;
+  }
+  .scanner-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    margin-bottom: 12px;
+  }
+  .scanner-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .scanner-reticle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scanner-frame {
+    width: 78%;
+    height: 44%;
+    border: 2px solid rgba(34, 211, 238, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .scanner-laser {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+    box-shadow: 0 0 8px #22d3ee;
+    animation: scanLine 2s ease-in-out infinite;
+  }
+  @keyframes scanLine {
+    0%, 100% { top: 14%; }
+    50% { top: 84%; }
+  }
+  .scanner-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+  }
+  .scanner-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scanner-ctrl-btn {
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .scanner-ctrl-btn.active {
+    border-color: var(--cyan);
+    color: var(--cyan-bright);
+    background: var(--cyan-soft);
+  }
+
+  /* Resultados en Lote */
+  .batch-progress {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .batch-progress-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .batch-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+    transition: width 0.25s ease;
+  }
+  .batch-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+  }
+  .batch-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .batch-imei {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .batch-card-body {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Botón instalar PWA en popover */
+  .btn-install-pop {
+    display: none;
+    width: 100%;
+    background: var(--green-soft);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
 </style>
 </head>
 <body>
@@ -1232,6 +1490,7 @@
             <div class="auth-guest-sub">Inicia sesión para habilitar consultas PRO.</div>
             <button type="button" class="btn-login-pop" onclick="irALoginPro()">Iniciar sesión</button>
           </div>
+          <button type="button" id="btnInstallApp" class="btn-install-pop" onclick="instalarPwa()">📲 Instalar como App</button>
         </div>
       </div>
     </div>
@@ -1294,28 +1553,69 @@
 
       <!-- Formulario unificado -->
       <div id="queryForm">
-        <p id="inputLabel" class="section-label">INGRESA EL IMEI</p>
-
-        <div class="input-box">
-          <input
-            type="text"
-            id="imeiInput"
-            class="input-field"
-            maxlength="22"
-            autocomplete="off"
-            autocorrect="off"
-            spellcheck="false"
-            placeholder="Ej: 350290891884028"
-            oninput="validarEnVivo()"
-            onkeydown="if(event.key==='Enter') ejecutarConsulta()"
-          >
-          <div class="input-actions">
-            <button type="button" id="btnPegar" class="mini-action" onclick="pegarPortapapeles()">Pegar</button>
-            <button type="button" id="btnLimpiar" class="mini-action" style="display:none;" onclick="limpiarInput()">✕</button>
+        <div class="label-row">
+          <p id="inputLabel" class="section-label">INGRESA EL IMEI</p>
+          <div class="mode-switch" role="tablist" aria-label="Modo de consulta">
+            <button type="button" id="btnModeSingle" class="mode-switch-btn active" onclick="toggleModoLote(false)">Individual</button>
+            <button type="button" id="btnModeBatch" class="mode-switch-btn" onclick="toggleModoLote(true)">Lote</button>
           </div>
         </div>
 
-        <div id="valStatus" class="val-status"></div>
+        <div id="singleBox">
+          <div class="input-box">
+            <input
+              type="text"
+              id="imeiInput"
+              class="input-field"
+              maxlength="22"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Ej: 350290891884028"
+              oninput="validarEnVivo()"
+              onkeydown="if(event.key==='Enter') ejecutarConsulta()"
+            >
+            <div class="input-actions">
+              <button
+                type="button"
+                id="btnEscanear"
+                class="mini-action scan-btn"
+                onclick="abrirEscaner()"
+                title="Escanear IMEI con cámara"
+                aria-label="Escanear IMEI con cámara"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  <path d="M7 12h10"></path>
+                </svg>
+              </button>
+              <button type="button" id="btnPegar" class="mini-action" onclick="pegarPortapapeles()">Pegar</button>
+              <button type="button" id="btnLimpiar" class="mini-action" style="display:none;" onclick="limpiarInput()">✕</button>
+            </div>
+          </div>
+
+          <div id="valStatus" class="val-status"></div>
+        </div>
+
+        <div id="batchBox" class="batch-box">
+          <textarea
+            id="batchInput"
+            class="batch-textarea"
+            spellcheck="false"
+            placeholder="Pega varios IMEIs (uno por línea o separados por coma). Máximo 20 por lote."
+            oninput="validarLoteEnVivo()"
+          ></textarea>
+          <div class="batch-toolbar">
+            <span id="batchCount" class="batch-count">0 válidos detectados</span>
+            <div class="batch-actions">
+              <button type="button" class="mini-action scan-btn" onclick="abrirEscaner()">📷 Escanear</button>
+              <button type="button" class="mini-action" onclick="limpiarLote()">Limpiar</button>
+            </div>
+          </div>
+        </div>
 
         <div id="recentRow" class="recent-row">
           <span class="recent-label">Reciente:</span>
@@ -1395,11 +1695,51 @@
         <div id="resultRows" class="result-rows"></div>
         <div id="timestampNote" class="timestamp-note"></div>
       </div>
+
+      <div id="batchResultState" style="display:none;">
+        <div id="batchProgressText" class="batch-progress"></div>
+        <div class="batch-progress-bar"><div id="batchProgressFill" class="batch-progress-fill"></div></div>
+        <div id="batchResultsList"></div>
+      </div>
     </div>
 
     <div id="sheetFooter" class="sheet-footer" style="display:none;">
       <button id="btnCopiar" class="btn-sheet btn-copy" onclick="copiarResultado()">📋 Copiar</button>
       <button type="button" class="btn-sheet btn-recheck" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ESCÁNER DE CÁMARA ================= -->
+<div id="scannerBackdrop" class="modal-backdrop" onclick="if(event.target === this) cerrarEscaner()">
+  <div class="sheet scanner-sheet">
+    <div class="sheet-header">
+      <div class="sheet-title-wrap">
+        <span class="sheet-title">📷 Escanear IMEI / Código</span>
+        <span class="sheet-sub">Apunta al código de barras de la caja o etiqueta</span>
+      </div>
+      <button type="button" class="btn-close-x" onclick="cerrarEscaner()">✕</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="scanner-viewport">
+        <video id="scannerVideo" class="scanner-video" playsinline muted autoplay></video>
+        <div class="scanner-reticle">
+          <div class="scanner-frame">
+            <div class="scanner-laser"></div>
+          </div>
+        </div>
+      </div>
+
+      <p id="scannerHint" class="scanner-hint">Iniciando cámara trasera...</p>
+
+      <div class="scanner-controls">
+        <button type="button" id="btnTorch" class="scanner-ctrl-btn" style="display:none;" onclick="toggleLinterna()">🔦 Linterna</button>
+        <label class="scanner-ctrl-btn" style="cursor:pointer;">
+          🖼️ Subir foto
+          <input type="file" id="scannerFileInput" accept="image/*" capture="environment" style="display:none;" onchange="escanearArchivoImagen(event)">
+        </label>
+      </div>
     </div>
   </div>
 </div>
@@ -1471,10 +1811,12 @@
   // ESTADO DE LA APLICACIÓN
   // ==========================================================
   let modoServicio = "demo"; // "demo" | "icloud" | "xiaomi" | "chile"
+  let modoLote = false;
   let consultando = false;
   let googleInicializado = false;
   let ultimoTextoPlano = "";
   let ultimoImeiConsultado = localStorage.getItem("0xjavi_last_imei") || "";
+  let deferredInstallPrompt = null;
 
   let googleToken = localStorage.getItem("0xjavi_gtoken") || "";
   let googleEmail = localStorage.getItem("0xjavi_gemail") || "";
@@ -1514,7 +1856,7 @@
   }
 
   // ==========================================================
-  // INICIALIZACIÓN
+  // INICIALIZACIÓN Y PWA
   // ==========================================================
   window.addEventListener("load", () => {
     actualizarUIUsuario();
@@ -1523,7 +1865,37 @@
     renderApps();
     inicializarGoogle();
     sincronizarVistaDesdeHash();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
   });
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) btn.style.display = "block";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) btn.style.display = "none";
+    mostrarToast("✅ 0xJavi instalada en tu dispositivo");
+  });
+
+  async function instalarPwa() {
+    if (!deferredInstallPrompt) return;
+    cerrarUserMenu();
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } catch (e) {}
+    deferredInstallPrompt = null;
+    const btn = document.getElementById("btnInstallApp");
+    if (btn) btn.style.display = "none";
+  }
 
   window.addEventListener("hashchange", sincronizarVistaDesdeHash);
 
@@ -1535,7 +1907,11 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") cerrarUserMenu();
+    if (e.key === "Escape") {
+      cerrarUserMenu();
+      cerrarEscaner();
+      cerrarModal();
+    }
   });
 
   function toggleUserMenu(e) {
@@ -1613,29 +1989,30 @@
     const chileNote = document.getElementById("chileNote");
 
     input.className = "input-field";
-    label.textContent = "INGRESA EL IMEI";
+    label.textContent = modoLote ? "INGRESA LOS IMEIs (LOTE)" : "INGRESA EL IMEI";
     input.placeholder = "Ej: 350290891884028";
     chileNote.style.display = "none";
 
     if (modo === "demo") {
       btn.className = "btn-primary demo-theme";
-      btn.textContent = "Consultar Modelo";
+      btn.textContent = modoLote ? "Consultar Lote (Modelo)" : "Consultar Modelo";
     } else if (modo === "icloud") {
       input.classList.add("mode-pro");
       btn.className = "btn-primary pro-theme";
-      btn.textContent = "Consultar Apple FMI";
+      btn.textContent = modoLote ? "Consultar Lote (Apple FMI)" : "Consultar Apple FMI";
     } else if (modo === "xiaomi") {
       input.classList.add("mode-xiaomi");
       btn.className = "btn-primary xiaomi-theme";
-      btn.textContent = "Consultar Xiaomi Mi";
+      btn.textContent = modoLote ? "Consultar Lote (Xiaomi Mi)" : "Consultar Xiaomi Mi";
     } else if (modo === "chile") {
       input.classList.add("mode-chile");
       btn.className = "btn-primary chile-theme";
-      btn.textContent = "Consultar Estado en Chile";
+      btn.textContent = modoLote ? "Consultar Lote (Chile)" : "Consultar Estado en Chile";
       chileNote.style.display = "block";
     }
 
     validarEnVivo();
+    if (modoLote) validarLoteEnVivo();
     actualizarVisibilidadPro();
   }
 
@@ -1909,6 +2286,7 @@
     document.getElementById("sheetSub").textContent = imei;
     document.getElementById("loaderState").style.display = "block";
     document.getElementById("resultState").style.display = "none";
+    document.getElementById("batchResultState").style.display = "none";
     document.getElementById("sheetFooter").style.display = "none";
     document.getElementById("modalBackdrop").classList.add("open");
   }
@@ -2089,8 +2467,39 @@
     marcarHoraConsulta();
   }
 
+  async function consultarImeiIndividualApi(imeiOSerial) {
+    if (modoServicio === "chile") {
+      const fd = new FormData();
+      fd.append("imei", imeiOSerial);
+      fd.append("lang", "ES");
+
+      const claroRes = await fetch(CLARO_API_URL, { method: "POST", body: fd });
+      if (!claroRes.ok) {
+        throw new Error(`Servidor de Claro respondió HTTP ${claroRes.status}`);
+      }
+      const rawClaro = await claroRes.text();
+      return { tipo: "chile", raw: rawClaro };
+    } else {
+      const serviceId = obtenerServiceIdReal();
+      const url = `${WORKER_URL}?imei=${encodeURIComponent(imeiOSerial)}&service=${encodeURIComponent(serviceId)}&gtoken=${encodeURIComponent(googleToken)}`;
+      const response = await fetch(url);
+      const data = await response.text();
+
+      if (response.status === 401 || response.status === 403) {
+        const authErr = new Error(data || "Sesión expirada");
+        authErr.isAuthError = true;
+        throw authErr;
+      }
+      return { tipo: "worker", raw: data };
+    }
+  }
+
   async function ejecutarConsulta() {
     if (consultando) return;
+    if (modoLote) {
+      await ejecutarConsultaLote();
+      return;
+    }
 
     const imeiOSerial = limpiarValor(document.getElementById("imeiInput").value);
     const validacion = validarTipoEntrada(imeiOSerial);
@@ -2121,35 +2530,22 @@
     abrirModalCargando(imeiOSerial);
 
     try {
-      if (modoServicio === "chile") {
-        const fd = new FormData();
-        fd.append("imei", imeiOSerial);
-        fd.append("lang", "ES");
-
-        const claroRes = await fetch(CLARO_API_URL, { method: "POST", body: fd });
-        if (!claroRes.ok) {
-          throw new Error(`Servidor de Claro respondió HTTP ${claroRes.status}`);
-        }
-        const rawClaro = await claroRes.text();
-        renderResultadoClaro(rawClaro, imeiOSerial);
+      const res = await consultarImeiIndividualApi(imeiOSerial);
+      if (res.tipo === "chile") {
+        renderResultadoClaro(res.raw, imeiOSerial);
       } else {
-        const serviceId = obtenerServiceIdReal();
-        const url = `${WORKER_URL}?imei=${encodeURIComponent(imeiOSerial)}&service=${encodeURIComponent(serviceId)}&gtoken=${encodeURIComponent(googleToken)}`;
-        const response = await fetch(url);
-        const data = await response.text();
-
-        if (response.status === 401 || response.status === 403) {
-          cerrarModal();
-          cerrarSesion(data);
-          return;
-        }
-        renderResultado(data);
+        renderResultado(res.raw);
       }
 
       document.getElementById("loaderState").style.display = "none";
       document.getElementById("resultState").style.display = "block";
       document.getElementById("sheetFooter").style.display = "grid";
     } catch (err) {
+      if (err && err.isAuthError) {
+        cerrarModal();
+        cerrarSesion(err.message);
+        return;
+      }
       renderResultado(`❌ Error de conexión: ${err.message || "No se pudo consultar el servicio."}`);
       document.getElementById("loaderState").style.display = "none";
       document.getElementById("resultState").style.display = "block";
@@ -2158,6 +2554,397 @@
       consultando = false;
       btn.disabled = false;
       btn.textContent = textoOriginal;
+    }
+  }
+
+  // ==========================================================
+  // MODO LOTE (BATCH)
+  // ==========================================================
+  function toggleModoLote(activar) {
+    modoLote = Boolean(activar);
+    document.getElementById("btnModeSingle").classList.toggle("active", !modoLote);
+    document.getElementById("btnModeBatch").classList.toggle("active", modoLote);
+    document.getElementById("singleBox").style.display = modoLote ? "none" : "block";
+    document.getElementById("batchBox").style.display = modoLote ? "block" : "none";
+    document.getElementById("recentRow").style.display = (!modoLote && ultimoImeiConsultado) ? "flex" : "none";
+    seleccionarServicio(modoServicio);
+  }
+
+  function parsearLote() {
+    const raw = document.getElementById("batchInput").value || "";
+    const tokens = raw.split(/[\r\n,;\s]+/).map(limpiarValor).filter(Boolean);
+    const unicos = [];
+    const vistos = new Set();
+    let invalidos = 0;
+
+    for (const t of tokens) {
+      if (vistos.has(t)) continue;
+      vistos.add(t);
+      if (validarTipoEntrada(t).ok) {
+        unicos.push(t);
+      } else {
+        invalidos++;
+      }
+    }
+    return { validos: unicos.slice(0, 20), totalValidos: unicos.length, invalidos };
+  }
+
+  function validarLoteEnVivo() {
+    const info = parsearLote();
+    const el = document.getElementById("batchCount");
+    if (!el) return;
+    if (info.totalValidos > 20) {
+      el.textContent = `20 de ${info.totalValidos} válidos (máx. 20 por lote)`;
+      el.className = "batch-count has-valid";
+    } else if (info.validos.length > 0) {
+      el.textContent = `${info.validos.length} válido${info.validos.length === 1 ? "" : "s"}` +
+        (info.invalidos > 0 ? ` • ${info.invalidos} inválido${info.invalidos === 1 ? "" : "s"}` : "");
+      el.className = "batch-count has-valid";
+    } else {
+      el.textContent = info.invalidos > 0
+        ? `0 válidos • ${info.invalidos} con formato incorrecto`
+        : "0 válidos detectados";
+      el.className = "batch-count";
+    }
+  }
+
+  function limpiarLote() {
+    document.getElementById("batchInput").value = "";
+    validarLoteEnVivo();
+    document.getElementById("batchInput").focus();
+  }
+
+  function resumirResultadoTexto(res, imei) {
+    if (res.tipo === "chile") {
+      try {
+        const parsed = JSON.parse(res.raw);
+        const lista = Array.isArray(parsed) ? parsed : [parsed];
+        const d = lista.find(item =>
+          item && typeof item === "object" &&
+          ("estado" in item || "homologacion" in item || "estado_claro" in item || "cod_motivo" in item)
+        ) || lista[lista.length - 1] || {};
+        const marcaModelo = [d.marca, d.modelo].map(x => (x || "").trim()).filter(Boolean).join(" ");
+        const motivo = (d.cod_motivo || "").trim();
+        const estadoClaro = (d.estado_claro || "").trim();
+        const estadoBdc = (d.estado || "").trim();
+        const bloqueado = (/bloqueado/i.test(estadoClaro) && !/desbloqueado/i.test(estadoClaro)) ||
+          /(robo|robado|hurto|extrav|p[eé]rdida|bloqueo)/i.test(motivo) ||
+          (estadoBdc && !/(activo|habilitado|homologado)/i.test(estadoBdc));
+        const sinReg = !estadoBdc && !d.homologacion && !estadoClaro && !motivo;
+        const badge = (sinReg || bloqueado)
+          ? '<span class="pill-red">BLOQUEADO / SIN REG.</span>'
+          : (motivo ? '<span class="pill-amber">REPORTE</span>' : '<span class="pill-green">LIMPIO</span>');
+        const detalle = [marcaModelo, estadoBdc && `BDC: ${estadoBdc}`, estadoClaro && `Claro: ${estadoClaro}`, motivo && `Motivo: ${motivo}`]
+          .filter(Boolean).join("\n") || "Sin registro de homologación.";
+        return { badge, texto: detalle };
+      } catch (e) {
+        return { badge: '<span class="pill-amber">RESPUESTA</span>', texto: res.raw };
+      }
+    }
+
+    const temp = document.createElement("div");
+    temp.innerHTML = String(res.raw || "").replace(/<br\s*\/?>/gi, "\n");
+    const plano = (temp.innerText || temp.textContent || "").trim() || "Sin respuesta";
+    const esOn = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(on|locked)\b/i.test(plano) ||
+                 /\b(lost mode|lost|blacklisted|stolen)\b/i.test(plano);
+    const esOff = /\b(find my iphone|find device|fmi|icloud|mi account|mi cloud|activation lock)\s*[:\-]?\s*(off|unlocked)\b/i.test(plano) ||
+                  /\bclean\b/i.test(plano);
+    const badge = esOn
+      ? '<span class="pill-red">ON / BLOQUEO</span>'
+      : (esOff ? '<span class="pill-green">OFF / CLEAN</span>' : '<span class="pill-green">OK</span>');
+    return { badge, texto: plano };
+  }
+
+  async function ejecutarConsultaLote() {
+    const info = parsearLote();
+    if (info.validos.length === 0) {
+      mostrarToast("⚠️ Pega al menos un IMEI o Serial válido.");
+      return;
+    }
+    if (requiereLoginPro() && !googleToken) {
+      mostrarToast("🔒 Inicia sesión con Google para usar consultas Pro.");
+      return;
+    }
+
+    consultando = true;
+    const btn = document.getElementById("btnConsultar");
+    const textoOriginal = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Consultando lote...";
+
+    const lista = info.validos;
+    document.getElementById("sheetTitle").textContent = obtenerTituloModal() + " (Lote)";
+    document.getElementById("sheetSub").textContent = `${lista.length} dispositivo${lista.length === 1 ? "" : "s"}`;
+    document.getElementById("loaderState").style.display = "none";
+    document.getElementById("resultState").style.display = "none";
+    document.getElementById("batchResultState").style.display = "block";
+    document.getElementById("sheetFooter").style.display = "none";
+
+    const listEl = document.getElementById("batchResultsList");
+    const progText = document.getElementById("batchProgressText");
+    const progFill = document.getElementById("batchProgressFill");
+    listEl.innerHTML = "";
+    progFill.style.width = "0%";
+    document.getElementById("modalBackdrop").classList.add("open");
+
+    const resumenesTexto = [];
+
+    try {
+      for (let i = 0; i < lista.length; i++) {
+        const imei = lista[i];
+        progText.textContent = `Consultando ${i + 1} de ${lista.length}: ${imei}...`;
+        progFill.style.width = `${Math.round(((i + 1) / lista.length) * 100)}%`;
+
+        try {
+          const res = await consultarImeiIndividualApi(imei);
+          const resumen = resumirResultadoTexto(res, imei);
+          resumenesTexto.push(`=== ${imei} ===\n${resumen.texto}`);
+          listEl.innerHTML += `
+            <div class="batch-card">
+              <div class="batch-card-head">
+                <span class="batch-imei">${escapeHtml(imei)}</span>
+                ${resumen.badge}
+              </div>
+              <div class="batch-card-body">${resaltarEstado(escapeHtml(resumen.texto))}</div>
+            </div>`;
+        } catch (err) {
+          if (err && err.isAuthError) {
+            cerrarModal();
+            cerrarSesion(err.message);
+            return;
+          }
+          const msg = err.message || "Error de conexión";
+          resumenesTexto.push(`=== ${imei} ===\nError: ${msg}`);
+          listEl.innerHTML += `
+            <div class="batch-card">
+              <div class="batch-card-head">
+                <span class="batch-imei">${escapeHtml(imei)}</span>
+                <span class="pill-red">ERROR</span>
+              </div>
+              <div class="batch-card-body">${escapeHtml(msg)}</div>
+            </div>`;
+        }
+      }
+
+      progText.textContent = `✅ Lote completado (${lista.length} consultados)`;
+      ultimoTextoPlano = resumenesTexto.join("\n\n");
+      document.getElementById("sheetFooter").style.display = "grid";
+    } finally {
+      consultando = false;
+      btn.disabled = false;
+      btn.textContent = textoOriginal;
+    }
+  }
+
+  // ==========================================================
+  // ESCÁNER DE CÁMARA PARA IMEI / CÓDIGO DE BARRAS
+  // ==========================================================
+  let scannerStream = null;
+  let scannerLoopId = null;
+  let scannerTorchOn = false;
+  let zxingControls = null;
+  let zxingPromise = null;
+
+  function cargarZxingFallback() {
+    if (window.ZXingBrowser) return Promise.resolve(window.ZXingBrowser);
+    if (zxingPromise) return zxingPromise;
+    zxingPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js";
+      s.async = true;
+      s.onload = () => resolve(window.ZXingBrowser);
+      s.onerror = () => reject(new Error("No se pudo cargar el lector de códigos."));
+      document.head.appendChild(s);
+    });
+    return zxingPromise;
+  }
+
+  function extraerImeiOSerial(raw) {
+    const texto = String(raw || "").toUpperCase();
+    const limpioDirecto = limpiarValor(texto);
+    if (validarTipoEntrada(limpioDirecto).ok) return limpioDirecto;
+
+    // Buscar cualquier secuencia de 15 dígitos válida por Luhn (ej. dentro de un QR o etiqueta GS1)
+    const candidatos15 = texto.match(/\d{15}/g) || [];
+    for (const c of candidatos15) {
+      if (!/^(\d)\1{14}$/.test(c) && esImeiReal(c)) return c;
+    }
+
+    if (modoServicio !== "chile") {
+      const tokens = texto.split(/[\s,;:|/]+/).map(limpiarValor).filter(Boolean);
+      for (const t of tokens) {
+        if (/^[A-Z0-9]{10,12}$/.test(t)) return t;
+      }
+    }
+    return null;
+  }
+
+  function procesarCodigoEscaneado(raw) {
+    const codigo = extraerImeiOSerial(raw);
+    if (!codigo) return false;
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate(80); } catch (e) {}
+    }
+
+    cerrarEscaner();
+
+    if (modoLote) {
+      const ta = document.getElementById("batchInput");
+      const actuales = ta.value.split(/[\r\n,;\s]+/).map(limpiarValor).filter(Boolean);
+      if (!actuales.includes(codigo)) {
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n${codigo}` : codigo;
+        validarLoteEnVivo();
+        mostrarToast(`✅ Agregado al lote: ${codigo}`);
+      } else {
+        mostrarToast(`ℹ️ ${codigo} ya estaba en el lote`);
+      }
+    } else {
+      document.getElementById("imeiInput").value = codigo;
+      validarEnVivo();
+      mostrarToast(`✅ IMEI escaneado: ${codigo}`);
+    }
+    return true;
+  }
+
+  async function abrirEscaner() {
+    const backdrop = document.getElementById("scannerBackdrop");
+    const hint = document.getElementById("scannerHint");
+    const video = document.getElementById("scannerVideo");
+    const btnTorch = document.getElementById("btnTorch");
+
+    btnTorch.style.display = "none";
+    btnTorch.classList.remove("active");
+    scannerTorchOn = false;
+    hint.textContent = "Iniciando cámara trasera...";
+    backdrop.classList.add("open");
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      hint.textContent = "Tu navegador no permite acceso directo a la cámara. Usa 'Subir foto'.";
+      return;
+    }
+
+    try {
+      scannerStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      video.srcObject = scannerStream;
+      await video.play();
+
+      const track = scannerStream.getVideoTracks()[0];
+      if (track && typeof track.getCapabilities === "function") {
+        const caps = track.getCapabilities();
+        if (caps && caps.torch) {
+          btnTorch.style.display = "inline-block";
+        }
+      }
+
+      hint.textContent = "Enfoca el código de barras del IMEI dentro del recuadro.";
+
+      if ("BarcodeDetector" in window) {
+        let detector;
+        try {
+          detector = new window.BarcodeDetector({
+            formats: ["code_128", "code_39", "ean_13", "itf", "qr_code", "data_matrix"]
+          });
+        } catch (e) {
+          detector = new window.BarcodeDetector();
+        }
+
+        const escanearFrame = async () => {
+          if (!scannerStream) return;
+          try {
+            if (video.readyState >= 2) {
+              const codes = await detector.detect(video);
+              for (const c of codes) {
+                if (c.rawValue && procesarCodigoEscaneado(c.rawValue)) return;
+              }
+            }
+          } catch (e) {}
+          scannerLoopId = requestAnimationFrame(escanearFrame);
+        };
+        scannerLoopId = requestAnimationFrame(escanearFrame);
+      } else {
+        hint.textContent = "Cargando lector de códigos compatible...";
+        const ZXing = await cargarZxingFallback();
+        if (!scannerStream) return;
+        hint.textContent = "Enfoca el código de barras del IMEI dentro del recuadro.";
+        const reader = new ZXing.BrowserMultiFormatReader();
+        zxingControls = await reader.decodeFromStream(scannerStream, video, (result) => {
+          if (result && result.getText) {
+            procesarCodigoEscaneado(result.getText());
+          }
+        });
+      }
+    } catch (err) {
+      hint.textContent = "No se pudo abrir la cámara (permiso denegado o sin HTTPS). Puedes usar 'Subir foto'.";
+    }
+  }
+
+  function cerrarEscaner() {
+    if (scannerLoopId) {
+      cancelAnimationFrame(scannerLoopId);
+      scannerLoopId = null;
+    }
+    if (zxingControls && typeof zxingControls.stop === "function") {
+      try { zxingControls.stop(); } catch (e) {}
+      zxingControls = null;
+    }
+    if (scannerStream) {
+      scannerStream.getTracks().forEach(t => t.stop());
+      scannerStream = null;
+    }
+    const video = document.getElementById("scannerVideo");
+    if (video) video.srcObject = null;
+    const backdrop = document.getElementById("scannerBackdrop");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  async function toggleLinterna() {
+    if (!scannerStream) return;
+    const track = scannerStream.getVideoTracks()[0];
+    if (!track) return;
+    try {
+      scannerTorchOn = !scannerTorchOn;
+      await track.applyConstraints({ advanced: [{ torch: scannerTorchOn }] });
+      document.getElementById("btnTorch").classList.toggle("active", scannerTorchOn);
+    } catch (e) {
+      mostrarToast("No se pudo activar la linterna en este dispositivo.");
+    }
+  }
+
+  async function escanearArchivoImagen(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const hint = document.getElementById("scannerHint");
+    hint.textContent = "Analizando imagen...";
+
+    try {
+      if ("BarcodeDetector" in window) {
+        const bmp = await createImageBitmap(file);
+        const detector = new window.BarcodeDetector();
+        const codes = await detector.detect(bmp);
+        for (const c of codes) {
+          if (c.rawValue && procesarCodigoEscaneado(c.rawValue)) return;
+        }
+      }
+      const ZXing = await cargarZxingFallback();
+      const imgUrl = URL.createObjectURL(file);
+      try {
+        const reader = new ZXing.BrowserMultiFormatReader();
+        const result = await reader.decodeFromImageUrl(imgUrl);
+        if (result && result.getText && procesarCodigoEscaneado(result.getText())) return;
+      } finally {
+        URL.revokeObjectURL(imgUrl);
+      }
+      hint.textContent = "No se detectó un IMEI válido en la foto. Intenta acercarte más al código.";
+      mostrarToast("⚠️ No se encontró un código IMEI válido");
+    } catch (e) {
+      hint.textContent = "No se pudo leer el código de la imagen. Intenta con más luz.";
+      mostrarToast("⚠️ No se detectó código de barras en la foto");
     }
   }
 
