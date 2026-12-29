@@ -1,8 +1,9 @@
-const CACHE_NAME = "0xjavi-shell-v1";
+const CACHE_NAME = "0xjavi-shell-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
+  "/assets/bypass-iphones.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png"
