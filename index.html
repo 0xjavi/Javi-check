@@ -636,35 +636,6 @@
     display: block;
   }
 
-  /* Fila limpia para último IMEI */
-  .recent-row {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 14px 2px;
-  }
-
-  .recent-label {
-    font-size: 11.5px;
-    color: var(--text-dim);
-  }
-
-  .last-chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-family: var(--mono);
-    font-size: 11.5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-  }
-  .last-chip:active {
-    border-color: var(--cyan);
-    color: var(--text);
-  }
-
   /* Botón principal con protagonismo */
   .btn-primary {
     width: 100%;
@@ -1804,11 +1775,6 @@
           </div>
         </div>
 
-        <div id="recentRow" class="recent-row">
-          <span class="recent-label">Reciente:</span>
-          <button type="button" id="lastChip" class="last-chip" onclick="usarUltimoImei()"></button>
-        </div>
-
         <button id="btnConsultar" class="btn-primary demo-theme" onclick="ejecutarConsulta()">
           Consultar Modelo
         </button>
@@ -2124,7 +2090,6 @@
   let consultando = false;
   let googleInicializado = false;
   let ultimoTextoPlano = "";
-  let ultimoImeiConsultado = localStorage.getItem("0xjavi_last_imei") || "";
   let deferredInstallPrompt = null;
 
   let googleToken = localStorage.getItem("0xjavi_gtoken") || "";
@@ -2169,7 +2134,6 @@
   // ==========================================================
   window.addEventListener("load", () => {
     actualizarUIUsuario();
-    actualizarUltimoChip();
     renderFrp();
     renderApps();
     inicializarGoogle();
@@ -2555,23 +2519,6 @@
     input.focus();
   }
 
-  function actualizarUltimoChip() {
-    const row = document.getElementById("recentRow");
-    const chip = document.getElementById("lastChip");
-    if (ultimoImeiConsultado) {
-      chip.textContent = ultimoImeiConsultado;
-      if (row) row.style.display = "flex";
-    } else {
-      if (row) row.style.display = "none";
-    }
-  }
-
-  function usarUltimoImei() {
-    if (!ultimoImeiConsultado) return;
-    document.getElementById("imeiInput").value = ultimoImeiConsultado;
-    validarEnVivo();
-  }
-
   // ==========================================================
   // CONSULTA Y RENDER DE RESULTADOS (WORKER + CLARO DIRECTO)
   // ==========================================================
@@ -2832,10 +2779,6 @@
     btn.disabled = true;
     btn.textContent = "Consultando...";
 
-    ultimoImeiConsultado = imeiOSerial;
-    localStorage.setItem("0xjavi_last_imei", imeiOSerial);
-    actualizarUltimoChip();
-
     abrirModalCargando(imeiOSerial);
 
     try {
@@ -2875,7 +2818,6 @@
     document.getElementById("btnModeBatch").classList.toggle("active", modoLote);
     document.getElementById("singleBox").style.display = modoLote ? "none" : "block";
     document.getElementById("batchBox").style.display = modoLote ? "block" : "none";
-    document.getElementById("recentRow").style.display = (!modoLote && ultimoImeiConsultado) ? "flex" : "none";
     seleccionarServicio(modoServicio);
   }
 
