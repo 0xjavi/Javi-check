@@ -1985,30 +1985,146 @@
   // ==========================================================
   const GRUPOS_FRP = [
     {
-      titulo: "Android General",
+      titulo: "Acciones Rápidas",
       items: [
-        { nombre: "Ajustes", sub: "Abrir configuración", icono: "⚙️", url: "intent://com.android.settings/#Intent;scheme=android-app;end" },
-        { nombre: "Bloqueo PIN", sub: "Smart Lock / Pantalla", icono: "🔐", url: "intent://com.google.android.gms/#Intent;scheme=promote_smartlock_scheme;end" },
-        { nombre: "Google App", sub: "Búsqueda rápida", icono: "🔍", url: "intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;end" },
-        { nombre: "YouTube", sub: "Abrir app directa", icono: "▶️", url: "intent://com.google.android.youtube/#Intent;scheme=android-app;end" },
-        { nombre: "Archivos", sub: "Documents UI", icono: "📁", url: "intent://com.google.android.documentsui/#Intent;scheme=android-app;end" },
-        { nombre: "Activity Launcher", sub: "Play Store", icono: "🚀", url: "intent://details?id=de.szalkowski.activitylauncher#Intent;scheme=market;package=com.android.vending;end" }
+        { nombre: "QR Camera", sub: "Escáner provisión QR", icono: "📷", url: "intent://com.google.android.setupwizard.qrprovision.QrScanActivity/#Intent;scheme=android-app;end" },
+        { nombre: "Enable ADB", sub: "Tecno/Infinix (*#0*#) (*#85#)", icono: "📞", url: "tel:*%230*%23" },
+        { nombre: "Google Play", sub: "Google Search Lite", icono: "▶️", url: "intent://com.google.android.apps.searchlite/#Intent;scheme=android-app;end" },
+        { nombre: "Gmail", sub: "Abrir app Gmail", icono: "✉️", url: "intent://com.google.android.gm/#Intent;scheme=android-app;end" },
+        { nombre: "Google Account Login", sub: "Agregar cuenta Google", icono: "🔑", url: "intent:#Intent;action=android.settings.ADD_ACCOUNT_SETTINGS;end" }
       ]
     },
     {
       titulo: "Samsung",
       items: [
-        { nombre: "Galaxy Store", sub: "Tienda Samsung", icono: "🛍️", url: "intent://com.sec.android.app.samsungapps/#Intent;scheme=android-app;end" },
+        { nombre: "Galaxy Store", sub: "Tienda Samsung", icono: "🛍️", url: "samsungapps://MainPage" },
+        { nombre: "Alliance Shield", sub: "Galaxy Store", icono: "🛡️", url: "samsungapps://ProductDetail/com.rrivenllc.shieldx" },
+        { nombre: "Activity Manager", sub: "Galaxy Store", icono: "⚡", url: "samsungapps://ProductDetail/com.activitymanager" },
+        { nombre: "XShare", sub: "Galaxy Store", icono: "📤", url: "samsungapps://ProductDetail/com.infinix.xshare" },
+        { nombre: "File Shorts", sub: "Galaxy Store", icono: "📁", url: "samsungapps://ProductDetail/org.aospstudio.files" },
+        { nombre: "Samsung Touch ID", sub: "Registro de huella", icono: "👆", url: "intent:#Intent;action=android.settings.FINGERPRINT_ENROLL;end" },
+        { nombre: "Samsung Internet", sub: "Navegador Samsung", icono: "🌐", url: "intent://com.sec.android.app.sbrowser/#Intent;scheme=android-app;end" },
+        { nombre: "My Files", sub: "Mis Archivos Samsung", icono: "📂", url: "intent://com.sec.android.app.myfiles/#Intent;scheme=android-app;end" },
         { nombre: "Smart Switch", sub: "Transferir datos", icono: "🔄", url: "intent://com.sec.android.easyMover/#Intent;scheme=android-app;end" },
-        { nombre: "Mis Archivos", sub: "Samsung My Files", icono: "📂", url: "intent://com.sec.android.app.myfiles/#Intent;scheme=android-app;end" },
-        { nombre: "Test Mode", sub: "Marcar *#0*#", icono: "📞", url: "tel:*%230*%23" }
+        { nombre: "Secure Folder", sub: "Carpeta Segura Knox", icono: "🔒", url: "intent://com.samsung.knox.securefolder/#Intent;scheme=android-app;end" },
+        { nombre: "Knox CloudMDM", sub: "Servicio Knox MDM", icono: "☁️", url: "intent://com.cloudmdm.tools.cloud/#Intent;scheme=android-app;end" },
+        { nombre: "Knox Verification", sub: "Verificación Knox", icono: "✅", url: "intent://com.knox.verification.gettingstarted/#Intent;scheme=android-app;end" },
+        { nombre: "HwModuleTest", sub: "Test de hardware", icono: "🧪", url: "intent://com.sec.android.app.hwmoduletest/#Intent;scheme=android-app;end" },
+        { nombre: "Samsung Dialer", sub: "Código (*#0808#)", icono: "📱", url: "intent://com.samsung.android.dialer/#Intent;scheme=android-app;end" },
+        { nombre: "USB Settings", sub: "Ajustes de modo USB", icono: "🔌", url: "intent://com.sec.android.app.servicemodeapp/#Intent;scheme=promote_USBSettings_scheme;end" },
+        { nombre: "Factory Test", sub: "Modo fábrica Samsung", icono: "🏭", url: "intent://com.sec.android.app.factorymode/#Intent;scheme=android-app;end" }
       ]
     },
     {
-      titulo: "Utilidades",
+      titulo: "Apps",
       items: [
+        { nombre: "XShare", sub: "Abrir app directa", icono: "📤", url: "intent://com.infinix.xshare/#Intent;scheme=android-app;end" },
+        { nombre: "File Shorts", sub: "Gestor de archivos", icono: "📁", url: "intent://org.aospstudio.files/#Intent;scheme=android-app;end" },
+        { nombre: "Activity Manager", sub: "Abrir app directa", icono: "🚀", url: "intent://com.activitymanager/#Intent;scheme=android-app;end" },
+        { nombre: "Package Disabler", sub: "Abrir app directa", icono: "🚫", url: "intent://com.school.optimize/#Intent;scheme=android-app;end" }
+      ]
+    },
+    {
+      titulo: "Ajustes",
+      items: [
+        { nombre: "Settings App", sub: "Configuración Android", icono: "⚙️", url: "intent://com.android.settings/#Intent;scheme=android-app;end" },
+        { nombre: "Pin Code", sub: "Smart Lock / Pantalla", icono: "🔐", url: "intent://com.google.android.gms/#Intent;scheme=promote_smartlock_scheme;end" },
+        { nombre: "Set Screen Lock", sub: "Nueva contraseña", icono: "🔏", url: "intent:#Intent;action=android.app.action.SET_NEW_PASSWORD;end" },
+        { nombre: "Hidden Settings", sub: "Testing Settings", icono: "🛠️", url: "intent://com.android.settings/.Settings%24TestingSettingsActivity#Intent;scheme=android-app;end" }
+      ]
+    },
+    {
+      titulo: "Equipos Anteriores",
+      items: [
+        { nombre: "Alliance Shield", sub: "Abrir app directa", icono: "🛡️", url: "intent://com.rrivenllc.shieldx/#Intent;scheme=android-app;end" },
+        { nombre: "Quick Shortcut Maker", sub: "Abrir app directa", icono: "⚡", url: "intent://com.sika524.android.quickshortcut/#Intent;scheme=android-app;end" },
+        { nombre: "Google Search App", sub: "Búsqueda Google", icono: "🔍", url: "intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;end" },
+        { nombre: "Calculator", sub: "Código (+30012012732+)", icono: "🧮", url: "intent://com.sec.android.app.popupcalculator/#Intent;scheme=android-app;end" },
+        { nombre: "Splashtop", sub: "Knox Add-on", icono: "🖥️", url: "intent://com.splashtop.streamer.addon.knox/#Intent;scheme=android-app;end" },
+        { nombre: "Home Launcher", sub: "Selector de inicio", icono: "🏠", url: "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;end" },
+        { nombre: "S9 Launcher", sub: "Abrir launcher", icono: "📲", url: "intent://com.winner.launcher/#Intent;scheme=android-app;end" },
+        { nombre: "Motorola Launcher", sub: "Launcher3 Moto", icono: "📲", url: "intent://com.motorola.launcher3/#Intent;scheme=android-app;end" }
+      ]
+    },
+    {
+      titulo: "Navegadores y Google",
+      items: [
+        { nombre: "Chrome", sub: "Navegador Chrome", icono: "🌐", url: "intent://com.android.chrome/#Intent;scheme=android-app;end" },
+        { nombre: "Google Assistant", sub: "Asistente Google", icono: "🎙️", url: "intent://com.google.android.apps.googleassistant/#Intent;scheme=android-app;end" },
         { nombre: "Google Maps", sub: "Navegación / menú", icono: "🗺️", url: "intent://com.google.android.apps.maps/#Intent;scheme=android-app;end" },
-        { nombre: "Mis APKs", sub: "Ir a pestaña Apps", icono: "📦", url: "#apps" }
+        { nombre: "YouTube", sub: "Abrir app directa", icono: "▶️", url: "intent://com.google.android.youtube/#Intent;scheme=android-app;end" }
+      ]
+    },
+    {
+      titulo: "Otras Marcas",
+      items: [
+        { nombre: "Mi File Manager", sub: "Archivos Xiaomi", icono: "📂", url: "intent://com.mi.android.globalFileexplorer/#Intent;scheme=android-app;end" },
+        { nombre: "Xiaomi ShareMe", sub: "Transferir archivos", icono: "📤", url: "intent://com.xiaomi.midrop/#Intent;scheme=android-app;end" },
+        { nombre: "OPPO Clone Phone", sub: "Clonar teléfono OPPO", icono: "🔄", url: "intent://com.coloros.backuprestore/#Intent;scheme=android-app;end" },
+        { nombre: "OnePlus Clone Phone", sub: "Clonar OnePlus", icono: "🔄", url: "intent://com.oneplus.backuprestore/#Intent;scheme=android-app;end" },
+        { nombre: "Vivo EasyShare", sub: "Transferir Vivo", icono: "📤", url: "intent://com.vivo.easyshare/#Intent;scheme=android-app;end" },
+        { nombre: "Palm Store", sub: "Tienda Tecno/Infinix", icono: "🌴", url: "intent://com.hmdglobal.app.store/#Intent;scheme=android-app;end" }
+      ]
+    },
+    {
+      titulo: "Package Disabler (XML / APK)",
+      items: [
+        { nombre: "PackageDisabler_pdc.apk", sub: "Descarga directa", icono: "📦", url: "https://efrp.app/downloads/frp/PackageDisabler_pdc.apk" },
+        { nombre: "Disable SystemUI", sub: "Archivo .xml", icono: "📄", url: "https://efrp.app/downloads/frp/pd_disable_apps_disable_systemUI.xml" },
+        { nombre: "Disable Google Services", sub: "Archivo .xml", icono: "📄", url: "https://efrp.app/downloads/frp/pd_disable_apps_disable_googleservice.xml" },
+        { nombre: "Disable SystemUI / MDM / Knox", sub: "Archivo .xml", icono: "📄", url: "https://efrp.app/downloads/frp/pd_disable_apps_disable_mdmknox.xml" },
+        { nombre: "Disable Play Services", sub: "Archivo .xml", icono: "📄", url: "https://vnrom.net/download/?file=Disable_PlayServices.xml" }
+      ]
+    },
+    {
+      titulo: "LG Backup",
+      items: [
+        { nombre: "LGBackup_2022.lbf", sub: "Backup LG 2022", icono: "💾", url: "https://efrp.app/downloads/frp/LGBackup_2022.lbf" },
+        { nombre: "LGBackup_Market.lbf", sub: "Backup LG Market", icono: "💾", url: "https://efrp.app/downloads/frp/LGBackup_Market.lbf" }
+      ]
+    },
+    {
+      titulo: "Archivos APK FRP",
+      items: [
+        { nombre: "shieldx_install.apk", sub: "Alliance Shield X", icono: "📦", url: "https://shieldx.alliancex.org/shieldx_install.apk" },
+        { nombre: "Google Setting.apk", sub: "Descarga APK", icono: "📦", url: "https://vnrom.net/download/?file=Google_Setting.apk" },
+        { nombre: "Package Manager.apk", sub: "Descarga APK", icono: "📦", url: "https://vnrom.net/download/?file=Package_Manager.apk" },
+        { nombre: "Activity Launcher.apk", sub: "Descarga APK", icono: "📦", url: "https://vnrom.net/download/?file=Activity_Launcher.apk" },
+        { nombre: "technocare.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/technocare.apk" },
+        { nombre: "Google Account Manager 5", sub: "Android 5", icono: "📦", url: "https://efrp.app/downloads/frp/Google Account Manger 5.apk" },
+        { nombre: "Google Account Manager 6", sub: "Android 6", icono: "📦", url: "https://efrp.app/downloads/frp/Google Account Manger 6.apk" },
+        { nombre: "Google Account Manager 8", sub: "Android 8", icono: "📦", url: "https://efrp.app/downloads/frp/Google Account Manger 8.apk" },
+        { nombre: "Google Account Manager 9", sub: "Android 9", icono: "📦", url: "https://efrp.app/downloads/frp/Google Account Manger 9.apk" },
+        { nombre: "Easy Frp Bypass.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Easy_Frp_Bypass.apk" },
+        { nombre: "Android_8-9_GAM.apk", sub: "Android 8-9", icono: "📦", url: "https://efrp.app/downloads/frp/Android_8-9_GAM.apk" },
+        { nombre: "Apex Launcher", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Apex_Launcher.apk" },
+        { nombre: "Development Settings", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Development_Settings.apk" },
+        { nombre: "ES File Explorer", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/ES_File_Explorer.apk" },
+        { nombre: "FRP_Android_7.apk", sub: "Android 7", icono: "📦", url: "https://efrp.app/downloads/frp/FRP_Android_7.apk" },
+        { nombre: "FRP_addROM.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/FRP_addROM.apk" },
+        { nombre: "File Commander Manager", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/File_Commander_Manager.apk" },
+        { nombre: "Google Play Service", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Google play service.apk" },
+        { nombre: "Menu Button", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Menu_Button.apk" },
+        { nombre: "Nova Launcher v5.5.4", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Nova_Launcher_v5.5.4.apk" },
+        { nombre: "Phone Clone", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Phone_Clone.apk" },
+        { nombre: "Quick Shortcut Maker", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/QuickShortcutMaker.apk" },
+        { nombre: "Setting.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Setting.apk" },
+        { nombre: "Smart Switch Mobile", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Smart_Switch_Mobile.apk" },
+        { nombre: "Test DPC", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Test_DPC.apk" },
+        { nombre: "hushsms.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/hushsms.apk" },
+        { nombre: "remote gsmedge.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/remote gsmedge.apk" },
+        { nombre: "System App Remover Pro v7.2", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/System_app_remover_pro_v7.2.apk" },
+        { nombre: "PackageDisabler_crk.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/PackageDisabler.apk" },
+        { nombre: "Shortcut Master 1.2.7", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Shortcut_Master_1.2.7.apk" },
+        { nombre: "Power Shade v18.4.4.1", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/PowerShade.apk" },
+        { nombre: "Notification.apk", sub: "Descarga APK", icono: "📦", url: "https://efrp.app/downloads/frp/Notification.apk" }
+      ]
+    },
+    {
+      titulo: "IPTV",
+      items: [
+        { nombre: "IPTV Smarters Pro v3.1.3", sub: "Descarga APK", icono: "📺", url: "https://efrp.app/downloads/frp/IPTV_Smarters_Pro_v3.1.3.apk" },
+        { nombre: "OTT Navigator v1.7.1.2", sub: "Descarga APK", icono: "📺", url: "https://efrp.app/downloads/frp/OTT_Navigator_v1.7.1.2_full.apk" }
       ]
     }
   ];
@@ -3188,15 +3304,18 @@
     cont.innerHTML = GRUPOS_FRP.map(grupo => `
       <p class="frp-group-title">${escapeHtml(grupo.titulo)}</p>
       <div class="frp-grid">
-        ${grupo.items.map(item => `
-          <a href="${escapeHtml(item.url)}" class="frp-btn">
+        ${grupo.items.map(item => {
+          const esWeb = /^https?:\/\//i.test(item.url);
+          const attrs = esWeb ? ' target="_blank" rel="noopener"' : '';
+          return `
+          <a href="${escapeHtml(item.url)}" class="frp-btn"${attrs}>
             <span class="frp-ico">${escapeHtml(item.icono)}</span>
             <span class="frp-lbl">
               ${escapeHtml(item.nombre)}
               <span class="frp-sub">${escapeHtml(item.sub)}</span>
             </span>
-          </a>
-        `).join("")}
+          </a>`;
+        }).join("")}
       </div>
     `).join("");
   }
